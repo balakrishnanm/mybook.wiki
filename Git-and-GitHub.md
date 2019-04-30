@@ -204,7 +204,7 @@ Ideally you can have new branch for any enhancement for your project, once done,
 
 ## multiple users working on a single branch
 
-suppose if more than one collaborators working on a branch, then they have to be careful before they make any changes to the branch because before any commit to the remote repo if there are any changes it has to resolved and pushed.
+suppose if more than one collaborators working on a branch, then they have to be careful before they make any changes to the branch because before any commit to the remote repo if there are any conflict it has to be resolved and pushed.
 
 * collaboratorA checked out branch dev
 * collaboratorA making changes on source
