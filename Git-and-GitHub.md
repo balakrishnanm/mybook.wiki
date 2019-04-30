@@ -1,4 +1,6 @@
 # GIT
+***
+
 GIT is a version control system that was started by Linus torvalds.
 
 * git directory - git stores metadata and object database for your project
@@ -74,7 +76,6 @@ Head is a simply a reference to the top of the branch nothing but currently chec
 ### UpStream
 
 The original remote repository from which you cloned is often referred as upstream.
-
 
 
 
