@@ -202,3 +202,25 @@ here the scenario is that the repository contains a branch `dev`. After making c
 * after resolving conflicts, click on "confirm merge" to merge dev with master branch.
 Ideally you can have new branch for any enhancement for your project, once done, merge code from branch to master and then delete the branch.
 
+## multiple users working on a single branch
+
+suppose if more than one collaborators working on a branch, then they have to be careful before they make any changes to the branch because before any commit to the remote repo if there are any changes it has to resolved and pushed.
+
+* collaboratorA checked out branch dev
+* collaboratorA making changes on source
+* meanwhile collaboratorB checked out branch dev and made commit
+* so collaboratorA before making his change pushed to remote repo, he need to check for any conflicts
+* normally this will come if both collaborators working on same file
+* so collaboratorA after performing local commit, he has to run `git pull`
+* git pull will fail if any conflicts between collobaratorA and collobaratorB  changes, so first resolve conflicts using mergetool
+**Linux :**
+```
+$ git config merge.tool vimdiff
+$ git config merge.conflictstyle diff3
+$ git config mergetool.prompt false
+```
+resolve the conflicts.
+* do git commit after review
+* now do git push with consolidated changes.
+
+
