@@ -219,8 +219,11 @@ $ git config merge.tool vimdiff
 $ git config merge.conflictstyle diff3
 $ git config mergetool.prompt false
 ```
+https://stackoverflow.com/questions/161813/how-to-resolve-merge-conflicts-in-git
 resolve the conflicts.
 * do git commit after review
 * now do git push with consolidated changes.
 
+## release
 
+create 
