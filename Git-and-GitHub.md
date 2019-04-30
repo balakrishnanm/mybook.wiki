@@ -172,7 +172,7 @@ $ git pull
 
 ## work on branch
 
-the branch can be created from github.com by clicking on the "branch:master" button followed by typing your new branch name(example branch : testing).
+the branch can be created from github.com by clicking on the "branch:master" button followed by typing your new branch name(example branch : dev).
 
 before check out a branch in to local system, you need to run git fetch to download branch,
 ```
@@ -181,9 +181,24 @@ $ git fetch
 
 then checkout a branch
 ```
-$ git checkout testing
+$ git checkout dev
 ```
 
-now the changes that you commit to this repository will go branch testing.
+now the changes that you commit to this repository will go branch `dev`.
 
 use `git log` to know which branch your local repository is pointing to.
+
+## merge branch to master
+
+here the scenario is that the repository contains a branch `dev`. After making code changes with dev, this needs to merged with master branch so that master branch is up to date with all your changes.
+
+* first checkout branch dev
+* make changes on source
+* commit changes to dev branch
+* create "pull request" in github.com under "Pull Requests" tab from dev to master.
+* once request created, the request can be seen under "Pull requests"
+* click on the request and it will display "merge pull request"
+* click on "merge pull request", it will show if any conflicts, you need to resolve that.
+* after resolving conflicts, click on "confirm merge" to merge dev with master branch.
+Ideally you can have new branch for any enhancement for your project, once done, merge code from branch to master and then delete the branch.
+
