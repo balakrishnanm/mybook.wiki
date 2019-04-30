@@ -27,7 +27,7 @@ version control is a system that records changes to your files or set of files o
 * This offers both private and free repositories on the same account.
 * GITHUB Wiki are the place to share long-form content about your project(how to use, design, manifestos, supported features,etc).
 
-# GITHUB Terminalogy :
+## GITHUB Terminalogy :
 ### Repository : 
 It is a storage space where you store your projects.This can be a directory or space on github. Local repo is on your machine and remote repo can point to elsewhere.
 
@@ -78,7 +78,45 @@ Head is a simply a reference to the top of the branch nothing but currently chec
 The original remote repository from which you cloned is often referred as upstream.
 
 
+Install GitHub Desktop application for windows to play around with github repositories in your local desktop. This link has list of git gui application for different platform, <br>
+https://git-scm.com/download/gui/windows
 
+## configure github
 
+Run below commands for the first time before you start running github commands,
 
+```
+$ git config --global user.name "balakrishnan"
+$ git config --global user.email "mbala.tech@gmail.com"
+```
+
+## clone your first project
+
+* create a folder to clone git project
+```
+$ mkdir mathcalc
+```
+* from the new folder run,
+```
+$ git clone https://github.com/balakrishnanm/python-dev.git
+```
+
+## commit changes
+
+after making changes with your code, do git status and that tells you list of changes which you have made,
+```
+$ git status
+```
+
+commit code changes from staging area to local repository with proper commit statement
+```
+$ git commit -am "changes done for feature1"
+```
+if you use option -a, you dont have to run `git add`
+
+now push your code to respective branch in remote repository,
+```
+$ git push origin master
+```
+here, the changes got pushed to master branch.
 
