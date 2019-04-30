@@ -103,6 +103,7 @@ $ git clone https://github.com/balakrishnanm/python-dev.git
 
 ## commit changes
 
+### modifying an existing file
 after making changes with your code, do git status and that tells you list of changes which you have made,
 ```
 $ git status
@@ -112,7 +113,7 @@ commit code changes from staging area to local repository with proper commit sta
 ```
 $ git commit -am "changes done for feature1"
 ```
-if you use option -a, you dont have to run `git add`
+if you use option -a, this will automatically stage files that are modified/deleted but for new files you need to run 'git add -A`. If you do not use -a, you need to mention explicitly the list of files which you want to stage.
 
 now push your code to respective branch in remote repository,
 ```
@@ -120,3 +121,25 @@ $ git push origin master
 ```
 here, the changes got pushed to master branch.
 
+have this option enabled,
+```
+$ git config --global push.default simple
+```
+so that now you can do push with only,
+```
+$ git push
+```
+
+### adding new file
+* git add to new files
+```
+$ git add -A
+```
+* git commit 
+```
+$ git commit -am "commit all changes"
+```
+* push local commit to remote repo
+```
+$ git push
+```
