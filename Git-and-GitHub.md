@@ -165,3 +165,25 @@ $ git push
 ## git pull
 
 git pull incorporate changes from a remote repo to your local branch. it is a shorthand for `git fetch` followed by `git merge`
+
+```
+$ git pull
+```
+
+## work on branch
+
+the branch can be created from github.com by clicking on the "branch:master" button followed by typing your new branch name(example branch : testing).
+
+before check out a branch in to local system, you need to run git fetch to download branch,
+```
+$ git fetch
+```
+
+then checkout a branch
+```
+$ git checkout testing
+```
+
+now the changes that you commit to this repository will go branch testing.
+
+use `git log` to know which branch your local repository is pointing to.
