@@ -130,16 +130,38 @@ so that now you can do push with only,
 $ git push
 ```
 
-### adding new file
-* git add to new files
+### add new file
+* create a file file.txt in your local repository. Run below command to add new files,
 ```
 $ git add -A
 ```
+now git will start tracking of the new files.
+
 * git commit 
 ```
-$ git commit -am "commit all changes"
+$ git commit -am "added file.txt"
 ```
 * push local commit to remote repo
 ```
 $ git push
 ```
+
+### remove a file
+* to remove file.txt from git repository, run below command
+```
+$ git rm file.txt
+```
+now git will start tracking of the new files.
+
+* git commit 
+```
+$ git commit -am "removed file.txt"
+```
+* push local commit to remote repo
+```
+$ git push
+```
+
+## git pull
+
+git pull incorporate changes from a remote repo to your local branch. it is a shorthand for `git fetch` followed by `git merge`
