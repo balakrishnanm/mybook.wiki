@@ -54,7 +54,7 @@ class HPLaserJet : IPrintTasks
 }
 ```
 
-The problem starts when I have a CannonMG printer that supports Print, Scan & Photocopy and that doesnt have ability to support Fax the content. Even though this printer cannot support Fax, it is enforced to implement all methods of IPrintTasks interface,
+Problem 1 : The problem starts when I have a CannonMG printer that supports Print, Scan & Photocopy and that doesnt have ability to support Fax the content. Even though this printer cannot support Fax, it is enforced to implement all methods of IPrintTasks interface,
 ```
 class CannonMG : IPrintTasks
 {
@@ -79,3 +79,36 @@ class CannonMG : IPrintTasks
     }
 }
 ```
+
+Problem 2 : New printers started support printing of duplex content, so for this you need to edit IPrintTasks for adding new method,
+```
+public interface IPrintTasks
+{
+    bool PrintContent(string content);
+    bool ScanContent(string content);
+    bool FaxContent(string content);
+    bool PhotoCopyContent(string content);
+    bool PrintDuplexContent(string content);
+}
+```
+The problem, when you add new method, all the clients which are using this interface has to implement this newly added method.
+
+Both of this problem can be solved by break down this fat interface IPrintTasks in to smaller interfaces by ISP,
+```
+public interface IPrintTasks
+{
+    bool PrintContent(string content);
+    bool ScanContent(string content);
+    bool PhotoCopyContent(string content);
+}
+public interface IFaxContent
+{
+    bool FaxContent(string content);
+}
+public interface IPrintDuplex
+{
+    bool PrintDuplexContent(string content);
+}
+
+```
+The IPrintTasks interface is divided as above, so a basic printer can perform operations such as Print, Scan & PhotoCopy. Advanced printer can perform Fax or PrintDuplex so those methods are separated into different interfaces ( IFaxContent, IPrintDuplex).
