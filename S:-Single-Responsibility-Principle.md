@@ -17,4 +17,64 @@
 * With SRP, classes become smaller and leaner
 * Code is less fragile 
 
+# Motivating Example 1:
+SRP is going to be applied on below
+```
+interface IUser
+{
+bool Login(string username, string password)
+bool Register(string username, string password)
+bool LogError(string error)
+bool SendEmail(string emailContent)
+}
+```
+After taking a deep look at above, as per SRP guideline LogError & SendEmail are not belongs to login, so it will get moved to different interfaces, Logger interface for LogError method, Email interface for SendEmail method.
 
+After applying SRP it becomes,
+```
+interface IUser
+{
+bool Login(string username, string password)
+bool Register(string username, string password)
+}
+interface ILogger
+{
+bool LogError(string error)
+}
+interface IEmail 
+{
+bool SendEmail(string emailContent)
+}
+```
+
+# Motivating Example 2:
+SRP is going to be applied on below
+```
+interface DataBackup
+{
+bool ConnectDatabase(string username, string password)
+bool RunBackup(string server, string client, string pool)
+bool VerifyBackup(string backup)
+bool ReportBackup(string reportingserver, string backup)
+}
+```
+
+After applying SRP it becomes,
+
+```
+interface DataBackup
+{
+bool ConnectDatabase(string username, string password)
+bool RunBackup(string server, string client, string pool)
+}
+
+interface Verify
+{
+bool VerifyBackup(string backup)
+}
+
+interface Report
+{
+bool ReportBackup(string reportingserver, string backup)
+}
+```
