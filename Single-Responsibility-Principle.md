@@ -10,6 +10,7 @@
 * Loose coupling
 * SOLID principle and design patterns plays huge role in above motivation
 
+# Achieve the below by following SRP : 
 * Each class and module should focus on a single task at a time
 * Everything in a class should be related to that single purpose
 * There can be many member in the class as long as they related to the single responsibilty
