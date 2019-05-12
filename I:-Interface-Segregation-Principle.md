@@ -1,0 +1,17 @@
+# Interface Segragation Principle
+* "No client should be forced to use methods it does not use"
+* One fat interface need to be split to many smaller and relevant interfaces so that clients can know the interfaces that are relevant to them
+* The ISP was first used and formulated by Robert C. Martin for consulting for Xerox
+
+# Case study
+## Problem : 
+* Xerox had created a new printer system that could perform a variety of tasks such as stapling and faxing along with the regular printing task.
+* The software for the system was created from group up
+* Modifications and Deployment to the system became more complex.
+* Because of this design, even the smaller change would take redeployment cycle of an hour which made development nearly impossible.
+* The design problem was that single job class was used by almost all of the tasks. So staple job would know all methods of the print job even though it doesnt use.
+
+## Solution : 
+* Robert C. Martin suggested solution to Xerox for Interface Segregation Principle.
+* One large job class is segregated to mutiple interfaces depending on the requirement.
+* Instead of job class, a staple interface and print interfaces created which will get used by staple job or print job class respectively.
