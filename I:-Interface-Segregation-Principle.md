@@ -15,3 +15,67 @@
 * Robert C. Martin suggested solution to Xerox for Interface Segregation Principle.
 * One large job class is segregated to mutiple interfaces depending on the requirement.
 * Instead of job class, a staple interface and print interfaces created which will get used by staple job or print job class respectively.
+
+# Motivating Example : 
+```
+public interface IPrintTasks
+{
+    bool PrintContent(string content);
+    bool ScanContent(string content);
+    bool FaxContent(string content);
+    bool PhotoCopyContent(string content);
+}
+```
+
+If HR printer uses this interface so it needs to implement these interface methods,
+```
+class HPLaserJet : IPrintTasks
+{
+    public pool PrintContent(string content)
+    {
+        Console.WriteLine("Print done");
+        return true;
+    }
+    public pool ScanContent(string content)
+    {
+        Console.WriteLine("Scan done");
+        return true;
+    }
+    public pool FaxContent(string content)
+    {
+        Console.WriteLine("Fax done");
+        return true;
+    }
+    public pool PhotoCopyContent(string content)
+    {
+        Console.WriteLine("PhotoCopy done");
+        return true;
+    }
+}
+```
+
+The problem starts when I have a CannonMG printer that supports Print, Scan & Photocopy and that doesnt have ability to support Fax the content. Even though this printer cannot support Fax, it is enforced to implement all methods of IPrintTasks interface,
+```
+class CannonMG : IPrintTasks
+{
+    public pool PrintContent(string content)
+    {
+        Console.WriteLine("Print done");
+        return true;
+    }
+    public pool ScanContent(string content)
+    {
+        Console.WriteLine("Scan done");
+        return true;
+    }
+    public pool FaxContent(string content)
+    {
+         throw new NotImplementedException()
+    }
+    public pool PhotoCopyContent(string content)
+    {
+        Console.WriteLine("PhotoCopy done");
+        return true;
+    }
+}
+```
