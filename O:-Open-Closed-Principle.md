@@ -1,4 +1,4 @@
-# Open close principle
+# Open Closed principle
 * Software entities such as classes, modules, functions should be open for extension for closed for modification
 * Any new functionality should be implemented by adding new classes, attributes and methods
 * Bertrand Meyer Originated the term OCP
