@@ -50,3 +50,18 @@ obj = MyClass(4)
 obj.do_something(20)
 print("value : {}".format(obj.some_property))
 ```
+
+Let say if abstract methods or properties are not implemented in sub class, then Python throws an error
+```
+class MyClass(MyABC):
+    pass
+
+obj = MyClass()
+```
+The error thrown by Python,
+```
+Traceback (most recent call last):
+  File ".\abstract\abstract_test.py", line 38, in <module>
+    obj = MyClass()
+TypeError: Can't instantiate abstract class MyClass with abstract methods do_something, some_property
+```
