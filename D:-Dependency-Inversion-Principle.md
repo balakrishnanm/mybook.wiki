@@ -49,7 +49,7 @@ public class BusinessLogicLayer
 
 public class DataAccessLayer
 {
-    public void Save()
+    public void Save(Object details)
     {
          //perform save
     }
@@ -62,20 +62,46 @@ In above the problems are,
 * if DataAccessLayer is going to be extended further to support XML, SQL then implementation is much more complex.
 
 
-Based on DIP, abstraction is going to be applied to decouple these layer,<br>
+Based on DIP, abstraction is going to be applied to decouple these layer, so a interface is introduced which acts as an abstraction so that both these modules are decoupled,
 
-   +------------------------------+           +------------------------------+
-   |                              |           |                              |
-   |     +------------------+     |           |     +------------------+     |
-   |     |                  |     |           |     |                  |     |
-   |     | Business Layer   |     |           |     | DataAccess Layer |     |
-   |     |                  |     |           |     |                  |     |
-   |     +------------------+     |           |     +------------------+     |
-   |              | References    |           |               |              |
-   |     +--------v---------+     |           |               |              |
-   |     |                  |     |           |               |              |
-   |     | Repository       <----------------------------------              |
-   |     | Interface        |     |           |  Inherits                    |
-   |     +------------------+     |           |                              |
-   |                              |           |                              |
-   +------------------------------+           +------------------------------+
+  
+     +---------------+        +------------------+  
+     | Business Layer|        | DataAccess Layer |  
+     +---------------+        +------------------+  
+           |References                 |        
+    +------v-----+                     |       
+    | Repository <----------------------
+    | Interface  |               Inherits
+    +------------+     
+ 
+Respectively the code is going to be rewritten based on above diagram,
+
+```
+public class BusinessLogicLayer
+{
+    private read only IRepositoryLayer DAL;
+    public BusinessLogicLayer(RepositoryLayer repositoryLayer)
+    {
+        DAL = repositoryLayer;
+    }
+    public void Save(Object details)
+    {
+        DAL.Save(details);
+    }
+}
+public interface IRepositoryLayer
+{
+    void Save(Object details);
+}
+public class DataAccessLayer : IRepositoryLayer
+{
+    public void Save(Object details)
+    {
+         //perform save
+    }
+}
+
+```
+In above, IRepositoryLayer interface is extended by DataAccessLayer and referred by BusinessLogicLayer. Hence IRepositoryLayer acts as abstraction between these two modules ( BusinessLogicLayer,  DataAccessLayer ).
+
+Refer to Adapter Design Pattern for example of how Dependency Inversion Principle is used.
