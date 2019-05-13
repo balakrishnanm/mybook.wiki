@@ -1,1 +1,12 @@
-cvsadfdsafdsfas
+<ul>
+  <li>SOLID Principle
+    <ul>
+      <li><a href="https://github.com/balakrishnanm/thelearning/wiki/SOLID-Principle">SOLID</a></li>
+      <li><a href="https://github.com/balakrishnanm/thelearning/wiki/S:-Single-Responsibility-Principle">S: Single Responsibility Principle</a></li>
+      <li><a href="https://github.com/balakrishnanm/thelearning/wiki/O:-Open-Closed-Principle">O: Open Closed Principle</a></li>
+      <li><a href="https://github.com/balakrishnanm/thelearning/wiki/L:-Liskov-Substitution-Principle">L: Liskov Substitution Principle</a></li>
+      <li><a href="https://github.com/balakrishnanm/thelearning/wiki/I:-Interface-Segregation-Principle">I: Interface Segregation Principle</a></li>
+      <li><a href="https://github.com/balakrishnanm/thelearning/wiki/D:-Dependency-Inversion-Principle">D: Dependency Inversion Principle</a></li>
+    </ul>
+  </li>
+</ul>
