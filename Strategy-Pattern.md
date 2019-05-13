@@ -216,5 +216,15 @@ cost = cost_calculator.shipping_cost(order)
 assert cost == 5.0
 
 print("Tests Passed")
-
 ```
+
+# What have we acheived ?
+
+* Fixed the Problems we discovered and no more SOLID violations.
+* Test algorithms in isolation
+* Test the outer code with deterministic mock algorithms
+* No more if/elif/else statement
+
+# Variations
+* Strategies as functions -  It is easy to encapsulate strategy in functions.
+* Strategies as lambadas
