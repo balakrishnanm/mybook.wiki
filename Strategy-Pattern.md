@@ -88,9 +88,21 @@ If there is a requirement to add new shipper, then we need to shipping_cost() me
 
 # Strategy Pattern Structure
 
-    +----------------------+                  +----------------------+
-    | Context              |        strategy  |    <<Interface>>     |
-    |                      |<>---------------->     Strategy         |
-    | Attributes           |context           |                      |
-    | Operations           |                  | Operations           |
-    +----------------------+                  +-------^--------------+                                
+    +----------------------+                  +-----------------------+
+    | Context              |        strategy  |    <<Interface>>      |
+    |                      |<>---------------->     Strategy          |
+    | Attributes           | context          |                       |
+    | Operations           |                  | Operations            |
+    |   ContextInterface() |                  |   AlgorithmInterface()|
+    |   __init__(strategy) |                  +-----------^-----------+
+    +----------------------+                              |
+                                         +--------------------------------------------------------------+    
+                                         |                                    |                         | 
+                               +----------------------+             +----------------------+    +----------------------+
+                               | ConcreteStrategy...  |             | ConcreteStrategy...  |    | ConcreteStrategy...  |
+                               |                      |             |                      |    |                      | 
+                               | Attributes           |             | Attributes           |    | Attributes           |
+                               | Operations           |             | Operations           |    | Operations           |
+                               |  AlgorithmInterface()|             | AlgorithmInterface() |    | AlgorithmInterface() |
+                               +----------------------+             +----------------------+    +----------------------+
+ 
