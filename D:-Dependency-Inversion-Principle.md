@@ -9,7 +9,7 @@
 # What does it mean and what problem it solves :
 ## Intention of Usage
 
-In Traditional application architecture implementation, during the process of application design lower level components are designed to be consumed by higher level components which enables increasingly complex systems to be built. In this composition, higher level components depend directly upon lower level components to achieve some tasks. This depend upon lower components limit reuse of higher level components and ends us as bad design.
+In Traditional application architecture implementation, during the process of application design lower level components are designed to be consumed by higher level components which enables increasingly complex systems to be built. In this composition, higher level components depend directly upon lower level components to achieve some tasks. This depend upon lower components, limit reuse of higher level components and ends up as bad design.
 
 From this diagram, high level module depend directly upon lower level module 
 
