@@ -226,4 +226,7 @@ resolve the conflicts.
 
 ## release
 
-create 
+Link : <br>
+https://medium.freecodecamp.org/how-to-use-github-as-a-pypi-server-1c3b0d07db2
+https://stackoverflow.com/questions/53122766/best-workflow-and-practices-for-releasing-a-new-python-package-version-on-github
+https://pip.pypa.io/en/stable/reference/pip_install/#git
