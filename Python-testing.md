@@ -207,3 +207,254 @@ class FakeFileWrapper(object):
 so io.StringIO allows you to create fake file object and we pass that to the second test case as an argument FileOperations class.
 
 
+
+# Mock advanced : 
+Mock are like stub, they both return hard coded values, unlike stubs though, mock makes assertions about what is happened in the test case. A mock can cause the test to fail but stub wont.
+
+Three kinds of Assert
+* Check the return value or an exception
+* Check a state change ( use public API )
+* Check a method call ( use a mock or spy) - with mock you will be able to check that a particular method call was made to a particular object with particular arguments and fail the test if that was not called as intended.
+
+Let us build a simple web application, which will take a request and return "hello world", and the important part is that it should single sign on to have the user login only once and access all of services,
+
+                                               
+                                                      +-----------------------------------+
+    +---------------------------------+               | My Service                        |
+    | MyServiceTest                   |     /--------->                                   |
+    |                                 |   /           | + handle(request, token)          |
+    | + test_valid_token              | /             |                                   |
+    | + test_invalid_token            |               +-----------------------------------+
+    +---------------------------------+                    /
+                                                          /
+                                                +------------------------------------+
+                                                |  SSORegistry                       |
+                                                |                                    | 
+                                                | + register(id) :token              |
+                                                | + is_valid(token)                  |
+                                                | + unregister(token)                |
+                                                +------------------------------------+
+
+
+As we can not have actual single sign registry on here, so we are creating fake implementation which register your token.
+
+```
+# File : fake_single_sign_on_registry.py
+class FakeSingleSignOnRegistry(object):
+    def __init__(self):
+        self.tokens = set()
+    
+    def register(self, credentials):
+        if are_valid(credentials):
+            token=SSOToken()
+            self.tokens.add(token)
+            return token
+    
+    def is_valid(self, token):
+        return token in self.tokens
+    
+    def end_session(self, token):
+        self.tokens.remove(token)
+    
+class SSOToken(object):
+    pass
+
+def are_valid(credentials):
+    return True
+```
+
+
+```
+# file : my_service.py
+class MyService(object):
+    def __init__(self, sso_registry):
+        self.sso_registry = sso_registry
+    
+    def handle_request(self, request, token):
+        if self.sso_registry.is_valid(token):
+            return "hello world"
+        return "please enter your login details"
+```
+
+```
+# file : test_my_service.py
+import unittest
+
+from my_service import MyService
+from fake_single_sign_on_registry import *
+
+class MyServiceTest(unittest.TestCase):
+    def test_invalid_token(self):
+        registry = FakeSingleSignOnRegistry()
+        my_service = MyService(registry)
+
+        response = my_service.handle_request("do stuff", token=None)
+        self.assertIn("please enter your login details", response)
+
+    def test_valid_token(self):
+        registry = FakeSingleSignOnRegistry()
+        token = registry.register("valid credentials")
+        my_service = MyService(registry)
+
+        response = my_service.handle_request("do stuff", token)
+        self.assertIn("hello world", response)
+```
+So we have written two test cases, in first testcase, token is None so in web application we will get redirected to login page, so it just does assertion for some failure message.
+
+In test case 2, we pass valid token created using FakeSingleSignOnRegistry class and that gets asserted.
+
+In function handle_request() of MyService class, we need test if it actually calling is_valid() method with expected arguments(token) because the test case 2 will also pass if we simply written like,
+```
+    def handle_request(self, request, token):
+        if token:
+            return "hello world"
+        return "please enter your login details"
+```
+In above, it doesnt checking your token is valid with single sign on registry, it simply provides response for any token.
+
+So to test if a method is called with expected arguments we can use mock, for this web application, need to implement one more class MockSingleSignOnRegistry as we have to tell what arguments it should expect and what return value it should give. we should also say how mock should react for is_valid() method when it is called, if arguments are incorrect then it will throw exception. Also if is_valid() is never called by handle_request() then also the test will get fail because it records it with line `self.is_valid_was_called=True`
+```
+class MockSingleSignOnRegistry(object):
+    def __init__(self, expected_token, token_is_valid=True):
+        self.expected_token = expected_token
+        self.token_is_valid = token_is_valid
+        self.is_valid_was_called = False
+    
+    def is_valid(self, token):
+        self.is_valid_was_called=True
+        if not token == self.expected_token:
+            raise Exception("This mock was given an unexpected argument. Expected {0} got {1}".format(self.expected_token, token))
+        return self.token_is_valid
+    
+class FakeSingleSignOnRegistry(object):
+    def __init__(self):
+        self.tokens = set()
+    
+    def register(self, credentials):
+        if are_valid(credentials):
+            token=SSOToken()
+            self.tokens.add(token)
+            return token
+    
+    def is_valid(self, token):
+        return token in self.tokens
+    
+    def end_session(self, token):
+        self.tokens.remove(token)
+    
+class SSOToken(object):
+    pass
+
+def are_valid(credentials):
+    return True
+```
+
+Also test case 3 and 4 are written to test is_valid was called with correct arguments,
+
+```
+import unittest
+
+from my_service import MyService
+from fake_single_sign_on_registry import *
+
+class MyServiceTest(unittest.TestCase):
+    def test_invalid_token(self):
+        registry = FakeSingleSignOnRegistry()
+        my_service = MyService(registry)
+
+        response = my_service.handle_request("do stuff", token=None)
+        self.assertIn("please enter your login details", response)
+
+    def test_valid_token(self):
+        registry = FakeSingleSignOnRegistry()
+        token = registry.register("valid credentials")
+        my_service = MyService(registry)
+
+        response = my_service.handle_request("do stuff", token)
+        self.assertIn("hello world", response)
+    
+    def test_invalid_token_with_mock(self):
+        token = SSOToken()
+        registry = MockSingleSignOnRegistry(expected_token=token, token_is_valid=False)
+        my_service = MyService(registry)
+
+        response = my_service.handle_request("do stuff", token=token)
+        self.assertTrue(registry.is_valid_was_called)
+    
+    def test_valid_token_with_mock(self):
+        token = SSOToken()
+        registry = MockSingleSignOnRegistry(expected_token=token, token_is_valid=True)
+        my_service = MyService(registry)
+
+        response = my_service.handle_request("do stuff", token=token)
+        self.assertTrue(registry.is_valid_was_called)
+```
+
+Now all 4 tests gets executed successfully. As you have seen, for test 3 and test 4 we are not checking a return value,  instead this is testing that is_valid() method was called or not.
+
+```
+$ python -m unittest -v test_my_service
+test_invalid_token (test_my_service.MyServiceTest) ... ok
+test_invalid_token_with_mock (test_my_service.MyServiceTest) ... ok
+test_valid_token (test_my_service.MyServiceTest) ... ok
+test_valid_token_with_mock (test_my_service.MyServiceTest) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+```
+
+Suppose if handle_request() method gets called with empty/None token value, then our test should fail
+```
+    def handle_request(self, request, token):
+        if self.sso_registry.is_valid(None):
+            return "hello world"
+        return "please enter your login details"
+```
+
+Now the test case 3 and 4 are failed because the arguments of is_valid() are incorrect. Also test case 2 ( test_valid_token ) is failed because it didnt return "hello world" as response.
+```
+$ python -m unittest -v test_my_service
+test_invalid_token (test_my_service.MyServiceTest) ... ok
+test_invalid_token_with_mock (test_my_service.MyServiceTest) ... ERROR
+test_valid_token (test_my_service.MyServiceTest) ... FAIL
+test_valid_token_with_mock (test_my_service.MyServiceTest) ... ERROR
+
+======================================================================
+ERROR: test_invalid_token_with_mock (test_my_service.MyServiceTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_my_service.py", line 27, in test_invalid_token_with_mock
+    response = my_service.handle_request("do stuff", token=token)
+  File "my_service.py", line 6, in handle_request
+    if self.sso_registry.is_valid(None):
+  File "fake_single_sign_on_registry.py", line 30, in is_valid
+    raise Exception("This mock was given an unexpected argument. Expected {0} got {1}".format(self.expected_token, token))
+Exception: This mock was given an unexpected argument. Expected <fake_single_sign_on_registry.SSOToken object at 0x0000000005335710> got None
+
+======================================================================
+ERROR: test_valid_token_with_mock (test_my_service.MyServiceTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_my_service.py", line 35, in test_valid_token_with_mock
+    response = my_service.handle_request("do stuff", token=token)
+  File "my_service.py", line 6, in handle_request
+    if self.sso_registry.is_valid(None):
+  File "fake_single_sign_on_registry.py", line 30, in is_valid
+    raise Exception("This mock was given an unexpected argument. Expected {0} got {1}".format(self.expected_token, token))
+Exception: This mock was given an unexpected argument. Expected <fake_single_sign_on_registry.SSOToken object at 0x0000000005335710> got None
+
+======================================================================
+FAIL: test_valid_token (test_my_service.MyServiceTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_my_service.py", line 20, in test_valid_token
+    self.assertIn("hello world", response)
+AssertionError: 'hello world' not found in 'please enter your login details'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+FAILED (failures=1, errors=2)
+```
