@@ -367,7 +367,46 @@ print('\n****Detaching the currentKPIs observer.***\n')
 # below line also will not executed kpis context is not visible here.
 kpis.set_kpis(150,110,120)
 ```
+
+This main program version 2 produces the below output,
+
+```
+python.exe .\__main__.py
+program starts here
+current open tickets : 25
+new tickets in last hour : 5
+closed tickets in last hour : 10
+***
+
+Forecast open tickets : 25
+new tickets in last hour : 5
+closed tickets in last hour : 10
+***
+
+current open tickets : 100
+new tickets in last hour : 30
+closed tickets in last hour : 50
+***
+
+Forecast open tickets : 100
+new tickets in last hour : 30
+closed tickets in last hour : 50
+***
+
+current open tickets : 50
+new tickets in last hour : 20
+closed tickets in last hour : 10
+***
+
+Forecast open tickets : 50
+new tickets in last hour : 20
+closed tickets in last hour : 10
+***
+
+
+****Detaching the currentKPIs observer.***
+```
+
 So using observer pattern we have achieved,
 * separated the concerns of subject and observer
 * easy to add new observers
-* 
