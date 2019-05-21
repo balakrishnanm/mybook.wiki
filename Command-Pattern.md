@@ -119,7 +119,7 @@ So if we use Command Pattern for this then we get,
 
 Now we will reimplement the command line order processing system,
 
-This is the abstract base class for ConcreteCommand object,
+This is the abstract base class for ConcreteCommand object and declares one required method execute(),
 
 ```
 # file : command_abc.py
@@ -132,6 +132,101 @@ class AbsCommand(object):
     def execute(self):
         pass
 ```
-* 
 
-                                                    
+Second one AbsOrderCommand abstract class which we will use as mix in to additional properties to ConcreteCommand,
+
+```
+import abc
+
+class AbsOrderCommand(object):
+    __metaclass__ = abc.ABCMeta
+
+    @abc.abstractmethod
+    def name(self):
+        pass
+    
+    @abc.abstractproperty
+    def description(self):
+        pass
+```
+
+First UpdateOrder is going to be implemented,
+```
+from command_abc import AbsCommand
+from order_command_abc import AbsOrderCommand
+
+class UpdateOrder(AbsCommand, AbsOrderCommand):
+    name = 'UpdateQuantity'
+    description = 'UpdateQuantity number'
+
+    def __init__(self, args):
+        self.newqty = args[1]
+    
+    def execute(self):
+        oldqty = 5
+        print("Updated database")
+        print("Logging updated quantity from %s to %s" % (oldqty, self.newqty))
+```
+
+In above, name and descriptions abstract properties are implemented first and we assigned constants to that. Then execute method gets implemented looks like earlier implementation only the new value has moved to receive it in constructor arguments. This is required in order to expose a parameter less method to the Client.
+
+Main program,
+
+```
+# file : __main__.py
+from update_order import UpdateOrder
+from create_order import CreateOrder
+# from ship_order import ShipOrder
+from no_command import NoCommand
+
+import sys
+
+def get_commands():
+#    commands = (CreateOrder, UpdateOrder, ShipOrder)
+    commands = (UpdateOrder, CreateOrder)
+    return dict([cls.name, cls] for cls in commands)
+
+def print_usage():
+    print("Usage: python -m Command CommandName [arguments]")
+    print("Commands:")
+    for command in command.values():
+        print('   %s ' % command.description)
+    
+
+def parse_command(commands, args):
+    command = commands.setdefault(args[0], NoCommand)
+    return command(args)
+
+commands = get_commands()
+if len(sys.argv) < 2:
+    print_usage(commands)
+    exit()
+
+command = parse_command(commands, sys.argv[1:])
+command.execute()
+```
+* It imports all ConcreCommand classes that have been defined. 
+* The get_commands() function builds a dictionary with ConcreteCommand classes where the keys are the names of the commands and the values are the class references. This what we wanted to use that name property for.
+* print_usage function for when no commands are supplied.
+* parse_command function uses the set_default dictionary method. This method looks up command supplied in arg zero in the dictionary. If found, it returns a reference to that class, if not found it returns a reference to the no_command class, here is 
+
+```
+# file : no_command.py
+from command_abc import AbsCommand
+
+class NoCommand(AbsCommand):
+    def __init__(self, args):
+        self._command = args[0]
+        pass
+    
+    def execute(self):
+        print('No command named %s' % self._command)
+```     
+This class saves the command which is given and when Execute method is run, this gives error message and exits. This is an example of another design pattern, the Null pattern. Using this pattern, the caller doesnt have to check for null results or None in Python. The caller can simply use the object as is since it implements the required methods and properties. Code can be easier to read and write if we can dispense with null object checks. This is exactly what the null pattern gives us.
+
+
+## What we achieved                                               
+* it is a great way to encapsulate behavior so that we can separate the command logic from the Client issuing the command.
+* it is a simple pattern to use when building commandline programs.
+* It is also really helpful when adding additional capabilities such as Validation or Undo. it is easy to imagine that arguments to a command have to be validated before the command is executed.
+* Exposing a single consistent way to call for validation fits this pattern nicely.
