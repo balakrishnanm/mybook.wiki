@@ -12,6 +12,7 @@
   <li>Python Design Pattern
    <ul>
       <li><a href="https://github.com/balakrishnanm/mybook/wiki/Strategy-Pattern">Strategy Pattern</a></li>
+      <li><a href="https://github.com/balakrishnanm/mybook/wiki/Observer-Pattern">Observer Pattern</a></li>
    </ul>
   </li>
   <li>Git and Github
