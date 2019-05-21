@@ -56,7 +56,7 @@ Support if the enhancement is send this data via email or send it to this to a w
 
 We can overcome this problem by using observer pattern. 
 
-The high level design pattern is,
+## The high level design pattern is,
 
                                        +-------------------+
                                        | Observer          |
@@ -81,7 +81,7 @@ Observer sets up the mechanism for observer to attach-to and detach-from the sub
 
 So the subject handles the observer, notification and updates the received from the observers.
 
-Observer Pattern UML
+## Observer Pattern UML
 
 
        
@@ -107,7 +107,7 @@ Observer Pattern UML
         |   Notify()             |
         +------------------------+
 
-Observer pattern will separate the concerns of subject, object and main program,
+## Observer pattern will separate the concerns of subject, object and main program,
 * single responsibility principle
 * Integration segregation principle
 * Open/closed principle
@@ -120,6 +120,7 @@ For this example, we need to do,
 * Rebuild the main program
 * Use two observers in our example
 
+## first define abstract classes
 First abstract interface ( observer/observer_abc.py ) with single method update()
 ```
 # file : observer/observer_abc.py
@@ -181,6 +182,8 @@ class AbsSubject(object):
 ```
 Attach() method to add new observers, detach() to remove and notify() to loop through each member and call its update() method. notify() also accepts value in arguments, if value is supplied, then it calls update() of observers with this value.
 
+## write KPIs implements subject interface
+
 ```
 # file : kpis.py
 from observer.subject_abc import AbsSubject
@@ -211,6 +214,7 @@ class KPIs(AbsSubject):
 ```
 This class KPIs implements the abstract class AbsSubject and with method set_kpis() to set values for its attributes. And when new values are set, the notify() method is called.
 
+## write observer which will use subject
 
 ```
 # file : current_kpis.py
@@ -272,7 +276,9 @@ class ForecastKPIs(AbsObserver):
 ```
 The contents between current_kpis.py and forecast_kpis.py is similar except the print messages in display() method. We can also implement some additional logic respective to the type of KPIs.
 
-The main program is restructured,
+## main program
+
+The main program is structured,
 ```
 #file : __main__.py
 from kpis import KPIs
@@ -407,6 +413,7 @@ closed tickets in last hour : 10
 ****Detaching the currentKPIs observer.***
 ```
 
+## things achieved
 So using observer pattern we have achieved,
 * separated the concerns of subject and observer
 * easy to add new observers
