@@ -344,10 +344,10 @@ new tickets in last hour : 120
 closed tickets in last hour : 110
 ***
 ```
+## dangling reference
+the `__enter__()` and `__exit__()` are part of python context manager to remove dangling references of observers. Python will `__exit__()` when the context ends and this is used here to detach observer from subject.
 
-the __enter__() and __exit__() are part of python context manager to remove dangling references of observers. Python will __exit__() when the context ends and this is used here to detach observer from subject.
-
-Main program version 2 with python context manager to avoid dangling references because the observer should be detached from subject properly otherwise memory will not get reused.
+Main program version 2 written with python context manager to avoid dangling references because the observer should be detached from subject properly otherwise memory will not get reused.
 
 ```
 from kpis import KPIs
@@ -359,7 +359,7 @@ print('program starts here')
 #kpis = KPIs()
 #currentKPIs = CurrentKPIs(kpis)
 #forecastKPIs = ForecastKPIs(kpis)
-# the above 3 lines are restructured like below to avoid dangling reference and we need to use with clause along with __enter__() and __exit__() in subject and observer classes.
+# the above 3 lines are restructured like below to avoid dangling reference and we need to use with clause along with `__enter__()` and `__exit__()` in subject and observer classes.
 with KPIs() as kpis:
     with CurrentKPIs(kpis), ForecastKPIs(kpis):
         kpis.set_kpis(25,10,5)
