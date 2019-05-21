@@ -90,12 +90,12 @@ So the subject handles the observer, notification and updates the received from 
          | + Attributes            |                  | AbsObserver        |
          | - Operations            |<>--------------->| - Operations       | 
          |   Attach()              |                  |   Update()         | 
-         |   Detach()              |                  +--------------------+
-         |   notify()              |->Fetch each observer 
-         +----------^--------------+  and call its update method          
-                    |
-                    |  
-                    |
+         |   Detach()              |                  +---------------^----+
+         |   notify()              |->Fetch each observer             |
+         +----------^--------------+  and call its update method      |     
+                    |                                                 |
+                    |                                                 |
+                    |                                                 |
         +------------------------+                      +------------------------+      
         |  ConcreteSubject       |                      |  ConcreteObserver      |
         | - Attributes           |                      |  - Attributes          |
