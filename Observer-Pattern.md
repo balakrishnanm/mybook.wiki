@@ -128,12 +128,27 @@ import abc
 class AbsObserver(object):
     __metaclass__ = abc.ABCMeta
 
-    @abs.abstractmethod
+    @abc.abstractmethod
     def update(self, value):
         pass
+    
+    def __enter__(self):
+        return self
+
+    @abc.abstractmethod
+    def __exit__(self, exc_type, exc_value, traceback):
+        pass
 ```
+---
+**NOTE**
+
+If method is defined with @abc.abstractmethod then it should be implemented in sub classes, if you define normal method() then it is also allowed to implement that in abstract base class itself.
+
+---
 
 Second abstract base class for subject with 3 required methods and attribute called _observers(to hold set of reference to observer objects). Here, this interface not only has definition for methods but also has implementation. Python also allows abstract class to have implementation for methods
+
+
 ```
 # file : observer/subject_abc.py
 import abc
@@ -157,6 +172,12 @@ class AbsSubject(object):
                 observer.update()
             else:
                 observer.update(value)
+            
+    def __enter__(self):
+        return self
+    
+    def __exit__(self, exc_type, exc_value, traceback):
+        self._observers.clear()
 ```
 Attach() method to add new observers, detach() to remove and notify() to loop through each member and call its update() method. notify() also accepts value in arguments, if value is supplied, then it calls update() of observers with this value.
 
@@ -211,10 +232,13 @@ class CurrentKPIs(AbsObserver):
         self.display()
     
     def display(self):
-        print('current open tickets : {}'.format(self.open_tickets))
+        print('Forecast open tickets : {}'.format(self.open_tickets))
         print('new tickets in last hour : {}'.format(self.new_tickets))
         print('closed tickets in last hour : {}'.format(self.closed_tickets))
         print("***\n")
+    
+    def __exit__(self, exc_type, exc_value, traceback):
+        self._kpis.detach(self)
 ```
 This implments AbsObserver abstract base class and takes a reference to the observer in constructor. update() method uses this reference to retrieve the value from this reference to set needed value and then displays the results.
 
@@ -238,9 +262,112 @@ class ForecastKPIs(AbsObserver):
         self.display()
     
     def display(self):
-        print('Forecast open tickets : {}'.format(self.open_tickets))
+        print('current open tickets : {}'.format(self.open_tickets))
         print('new tickets in last hour : {}'.format(self.new_tickets))
         print('closed tickets in last hour : {}'.format(self.closed_tickets))
         print("***\n")
+    
+    def __exit__(self, exc_type, exc_value, traceback):
+        self._kpis.detach(self)
 ```
 The contents between current_kpis.py and forecast_kpis.py is similar except the print messages in display() method. We can also implement some additional logic respective to the type of KPIs.
+
+The main program is restructured,
+```
+#file : __main__.py
+from kpis import KPIs
+from current_kpis import CurrentKPIs
+from forecast_kpis import ForecastKPIs
+
+kpis = KPIs()
+currentKPIs = CurrentKPIs(kpis)
+forecastKPIs = ForecastKPIs(kpis)
+
+print('program starts here')
+
+kpis.set_kpis(25,10,5)
+kpis.set_kpis(100,50,30)
+kpis.set_kpis(50,10,20)
+
+print('\n****Detaching the currentKPIs observer.***\n')
+kpis.detach(currentKPIs)
+kpis.set_kpis(150,110,120)
+```
+
+First it instantiates the KPIs object which is our subject, next it instantiates two observer( CurrentKPIs and ForecastKPIs ) and then kpis are set with various values using set_kpis() method. Then first observer is detached and once again the new values are set.
+
+The main program produces the output like below,
+```
+$ python __main__.py
+program starts here
+current open tickets : 25
+new tickets in last hour : 5
+closed tickets in last hour : 10
+***
+
+Forecast open tickets : 25
+new tickets in last hour : 5
+closed tickets in last hour : 10
+***
+
+current open tickets : 100
+new tickets in last hour : 30
+closed tickets in last hour : 50
+***
+
+Forecast open tickets : 100
+new tickets in last hour : 30
+closed tickets in last hour : 50
+***
+
+current open tickets : 50
+new tickets in last hour : 20
+closed tickets in last hour : 10
+***
+
+Forecast open tickets : 50
+new tickets in last hour : 20
+closed tickets in last hour : 10
+***
+
+
+****Detaching the currentKPIs observer.***
+
+current open tickets : 150
+new tickets in last hour : 120
+closed tickets in last hour : 110
+***
+```
+
+the __enter__() and __exit__() are part of python context manager to remove dangling references of observers. Python will __exit__() when the context ends and this is used here to detach observer from subject.
+
+Main program version 2 with python context manager to avoid dangling references because the observer should be detached from subject properly otherwise memory will not get reused.
+
+```
+from kpis import KPIs
+from current_kpis import CurrentKPIs
+from forecast_kpis import ForecastKPIs
+
+print('program starts here')
+
+#kpis = KPIs()
+#currentKPIs = CurrentKPIs(kpis)
+#forecastKPIs = ForecastKPIs(kpis)
+# the above 3 lines are restructured like below to avoid dangling reference and we need to use with clause along with __enter__() and __exit__() in subject and observer classes.
+with KPIs() as kpis:
+    with CurrentKPIs(kpis), ForecastKPIs(kpis):
+        kpis.set_kpis(25,10,5)
+        kpis.set_kpis(100,50,30)
+        kpis.set_kpis(50,10,20)
+
+print('\n****Detaching the currentKPIs observer.***\n')
+# we need to detach observer explicitly from subject if we didnt use python context manager(nothing using with clause and __exit__() and __enter__() methods).
+#kpis.detach(currentKPIs)
+
+# below line also will not executed kpis context is not visible here.
+kpis.set_kpis(150,110,120)
+```
+So using observer pattern we have achieved,
+* separated the concerns of subject and observer
+* easy to add new observers
+* 
