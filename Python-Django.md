@@ -77,3 +77,21 @@ HTTP DELETE http://www.appdomain.com/users/123
 HTTP DELETE http://www.appdomain.com/users/123/accounts/456
 ```
 
+# Djano environment setup 
+Setup virtual environment and activate it first.
+
+Then follow the below steps,
+* To write REST API using django framework, first install the required packages,
+```
+# pip install django
+# pip install djangorestframework
+```
+* Start project
+```
+# django-admin startproject myproject
+```
+With djano we can start webserver on a system without installing anything additionally.
+* Create the apps
+```
+# python manage.py startapp hello
+```
