@@ -192,3 +192,83 @@ http://127.0.0.1:8000/admin/
 ```
 Django prompts you with login page(enter the super user which was created), after successful login, you will be able to view admin/users list and employees table structure, also provides option to add.
 
+* have data in the form JSON,
+Create serializer to convert data into JSON format. Write a file webapp/serializers.py,
+```
+from rest_framework import serializers
+from . models import employees
+class employeesSerializers(serializers.ModelSerializer):
+
+    class Meta:
+        model = employees
+        # fields = ('firstname','lastname')   # you can also specify only specific fields.
+        fields = '__all__'      # this is to get all fields from employees class
+```
+
+* next step is to prepare views.py
+views.py is to setup what to display when this webapp app is used,
+```
+# -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.shortcuts import render
+
+# Create your views here.
+
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from . models import employees
+from . serializers import employeesSerializers
+
+class employeeList(APIView):
+
+    def get(self, request):
+        employees1 = employees.objects.all()
+        serializer = employeesSerializers(employees1, many=True)
+        return Response(serializer.data)
+    
+    def post(self ):
+        pass
+```
+This will return JSON when any GET request is called and it is for reading purpose. You can also extend post() function for write purpose meaning creating a resource.
+
+* next step is to link views.py from urls.py ( from newproject )<br>
+
+In urls.py you need to include views of webapp, also include url as in the form of regular expression and the file content looks as,
+```
+"""newproject URL Configuration
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/1.11/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  url(r'^$', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  url(r'^$', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.conf.urls import url, include
+    2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
+"""
+from django.conf.urls import url
+from django.contrib import admin
+from rest_framework.urlpatterns import format_suffix_patterns
+from webapp import views
+
+urlpatterns = [
+    url(r'^admin/', admin.site.urls),
+    url(r'^employees/', views.employeeList.as_view()),
+]
+
+```
+This way will provide employees data in JSON format.
+
+So the final url will look something like below to make GET request of employees resource
+```
+http://127.0.0.1:8000/employees/
+```
+Also try this in POSTMAN.
