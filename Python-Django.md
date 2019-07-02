@@ -272,3 +272,21 @@ So the final url will look something like below to make GET request of employees
 http://127.0.0.1:8000/employees/
 ```
 Also try this in POSTMAN.
+
+Data returned via making request in POSTMAN,
+```
+[
+    {
+        "id": 1,
+        "firstname": "ramesh",
+        "lastname": "bala",
+        "emp_id": 1
+    },
+    {
+        "id": 2,
+        "firstname": "raja",
+        "lastname": "esakki",
+        "emp_id": 2
+    }
+]
+```
