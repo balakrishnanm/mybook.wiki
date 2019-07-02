@@ -63,5 +63,17 @@ HTTP POST http://www.appdomain.com/users
 HTTP POST http://www.appdomain.com/users/123/accounts
 ```
 
-* DELETE
-# Type of requests
+# DELETE
+DELETE APIs are used to delete resources ( identified by the Request-URI).
+A successful response of DELETE requests SHOULD be HTTP response code 200 ( OK )  if the response includes an entity describing the status, 202 ( Accepted ) if the action has been queued, or 204 ( No Content ) if the action has been performed but the response include an entity.
+
+DELETE operations are idempotent, if you DELETE a resource, it's removed from the collection of resource. Repeatedly calling DELETE API on that resource will not change the outcome - however calling DELETE on a resource second time will return a 404.
+
+If the request passes through a cache and Request-URI identifies one or more currently cached entities, those entries SHOULD be treated as stale. Responses to this method are no cacheable.
+
+#### Example request URIs
+```
+HTTP DELETE http://www.appdomain.com/users/123
+HTTP DELETE http://www.appdomain.com/users/123/accounts/456
+```
+
