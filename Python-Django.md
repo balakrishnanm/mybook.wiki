@@ -88,10 +88,61 @@ Then follow the below steps,
 ```
 * Start project
 ```
-# django-admin startproject myproject
+# django-admin startproject newproject
+```
+The above command creates below files and folder structure,
+```
+manage.py  newproject
+newproject/
+__init__.py  settings.py  urls.py  wsgi.py
 ```
 With djano we can start webserver on a system without installing anything additionally.
 * Create the apps
 ```
-# python manage.py startapp hello
+# python manage.py startapp webapp
+```
+The above creates below files,
+```
+__init__.py  admin.py  apps.py  migrations  models.py  tests.py  views.py
+migrations/
+__init__.py
+```
+* Do project settings,
+Add app to the project by editing newproject/settings.py file with appname,
+```
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'rest_framework',
+    'webapp'
+]
+```
+In above, app name is webapp, rest_framework.
+
+* Next is to create model for your app,
+Models defines the structure of stored data including the field types and possibly also their maximum size, default values, selection list options, help text for documentation, label text for forms, etc., The selection of the model is independent of the underlying database - you can choose one of several as part of your project settings. Once you have chosen what database you want to use, you don't need to talk to it directly at all - you just write your model structure and other code, and Django handles all the dirty work of communicating with the database for you.
+
+Before start coding, good practice is to think about what data we want to store and relationships between the different objects.
+
+When designing your models for project, it makes sense to have separate models for every "object"( a group of related information ) 
+newproject/webapp/models.py 
+```
+# -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.db import models
+
+# Create your models here.
+
+class employees(model.Model):
+    firstname=models.CharField(max_length=10)
+    lastname=models.CharField(max_length=10)
+    emp_id=models.IntegerField()
+
+    def __str__(self):
+        return self.firstname
 ```
