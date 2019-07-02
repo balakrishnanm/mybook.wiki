@@ -37,8 +37,15 @@ HTTP GET http://www.appdomain.com/users/123/address
 ```
 
 ## PUT
-Use PUT primarily to update existing resource ( If the resource does not exist then API may decide to create a new resource or not ). If the new resource has been created by PUT API, the origin server must inform the user agent via the HTTP response code 201 ( Created ).
+Use PUT primarily to update existing resource ( If the resource does not exist then API may decide to create a new resource or not ). If the new resource has been created by PUT API, the origin server must inform the user agent via the HTTP response code 201 ( Created ). If existing resource is modified, either the 200 ( OK ) or 204 ( No Content ) response codes should be sent to indicate successful completion of request.
 
+If the request passes through a cache and Request-URI identifies one or more currently cached entities, those entries SHOULD be treated as stale. Responses to this method are no cacheable.
+
+#### Example POST URIs
+```
+HTTP PUT http://www.appdomain.com/users/123
+HTTP PUT http://www.appdomain.com/users/123/accounts/456
+```
 ## POST
 Use POST APIs to create new subordinate resources. E.g: file is a subordinate to a directory containing it or a row is a subordinate to a database table.
 
