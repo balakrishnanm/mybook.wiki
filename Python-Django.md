@@ -1,0 +1,60 @@
+This wiki page is provide the information about building REST api in python,
+1. API
+1. REST API
+1. Type of requests
+1. Django
+
+# API
+* API refers to Application Programming Interface.
+* It is a set of subroutine definitions, protocols and tools for building the software application.
+* it helps in connecting various software components
+* An API make it easier for developers to use certain technologies in building applications by using certain predefined operations.
+
+# REST
+* It describes an architecture which stands for REpresentational State Transfer
+* It is used for web based architecture for data communication.
+* It uses HTTP to make calls between machines.
+
+The following HTTP methods are most commonly used in a REST based architecture.
+* GET
+* POST
+* PUT
+* DELETE
+
+# Type of requests
+## GET 
+GET requests to retrieve resource representation/information only. GET APIs must be idempotent which means making multiple identical requests must produce the same result every time until another API has changed the state of the resource on the server.
+
+For any given HTTP GET API, if the resource is found on the server then it must return HTTP response code 200 ( OK ) - along with response body which is usually either XML or JSON content.
+
+If the resource is not found, then it should return response code 404 ( NOT FOUND ). Similarly if the GET request itself is not formed properly then server will return 400 ( BAD REQUEST ).<br>
+#### Example requests URIs : <br>
+```
+HTTP GET http://www.appdomain.com/users
+HTTP GET http://www.appdomain.com/users?size=20&page=5
+HTTP GET http://www.appdomain.com/users/123
+HTTP GET http://www.appdomain.com/users/123/address
+```
+
+## PUT
+Use PUT primarily to update existing resource ( If the resource does not exist then API may decide to create a new resource or not ). If the new resource has been created by PUT API, the origin server must inform the user agent via the HTTP response code 201 ( Created ).
+
+## POST
+Use POST APIs to create new subordinate resources. E.g: file is a subordinate to a directory containing it or a row is a subordinate to a database table.
+
+Ideally if the resource is created on the origin server then the HTTP response should be response code 201 ( Created ) and contain an entity which describes the status of request and refers to the new resource, and a Location header.
+
+Many times, the action performed by the POST might not result in a resource that can be identified by a URI. In this case, HTTP either response code 200 ( OK ) or 204 ( No Content ) is the appropriate response status.
+
+Response to this method are not cacheable, unless the response includes appropriate cache-control.
+
+Please note that POST is neither safe nor idempotent and invoking two identical POST requests will result in two different resources containing the same information ( except resource ids ). <br>
+
+#### Example request URIs :
+```
+HTTP POST http://www.appdomain.com/users
+HTTP POST http://www.appdomain.com/users/123/accounts
+```
+
+* DELETE
+# Type of requests
