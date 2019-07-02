@@ -123,7 +123,7 @@ INSTALLED_APPS = [
 ```
 In above, app name is webapp, rest_framework.
 
-* Next is to create model for your app,
+* Next is to create model for your app, <br>
 Models defines the structure of stored data including the field types and possibly also their maximum size, default values, selection list options, help text for documentation, label text for forms, etc., The selection of the model is independent of the underlying database - you can choose one of several as part of your project settings. Once you have chosen what database you want to use, you don't need to talk to it directly at all - you just write your model structure and other code, and Django handles all the dirty work of communicating with the database for you.
 
 Before start coding, good practice is to think about what data we want to store and relationships between the different objects.
@@ -145,4 +145,37 @@ class employees(model.Model):
 
     def __str__(self):
         return self.firstname
+```
+
+* Now register your model in admin.py<br>
+Register the model that you created in webapp/models.py by editing webapp/admin.py
+```
+# -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.contrib import admin
+
+from . models import employees
+
+admin.site.register(employees)
+
+# Register your models here.
+```
+* Migrate the table,
+Run below command from newproject/
+```
+$ python manage.py makemigrations
+```
+The will update your table structure.
+
+Now do the migrate as,
+```
+$ python manage.py migrate
+```
+This basically creates your table with current structure and feeds the all the details provided in models.py
+
+* Create superuser
+Run below command to create super user and it prompts you for user, email, password.
+``
+$ python manage.py createsuperuser
 ```
