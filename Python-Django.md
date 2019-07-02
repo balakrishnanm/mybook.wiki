@@ -174,8 +174,21 @@ $ python manage.py migrate
 ```
 This basically creates your table with current structure and feeds the all the details provided in models.py
 
-* Create superuser
+* Create superuser<br>
 Run below command to create super user and it prompts you for user, email, password.
-``
+```
 $ python manage.py createsuperuser
 ```
+* almost done, start the server <br>
+Start the web server from newproject/ folder as shown below,
+```
+$ python manage.py runserver
+```
+
+This will provide the link at which the server is listening in it's output, copy that and open in web browser,
+```
+http://127.0.0.1:8000/
+http://127.0.0.1:8000/admin/
+```
+Django prompts you with login page(enter the super user which was created), after successful login, you will be able to view admin/users list and employees table structure, also provides option to add.
+
