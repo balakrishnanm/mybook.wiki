@@ -154,7 +154,7 @@ Then follow the below steps,
 # pip install djangorestframework
 ```
 For Python 2.7 recommended to install Django=1.11.x version( at this point of time ).
-* Start project
+### Start project
 ```
 # django-admin startproject newproject
 ```
@@ -172,7 +172,7 @@ The purpose of files generated using django-admin, <br>
 1. wsgi.py - wsgi stands for Web Server gateway Interface. for web servers to forward requests to web applications. It is an entry point for WSGI-compatible web services to serve your project.
 1. manage.py - It is a commnad line utility that lets you interact with the Django project.
 
-* Create the apps
+### Create the apps
 ```
 # python manage.py startapp webapp
 ```
@@ -182,7 +182,9 @@ __init__.py  admin.py  apps.py  migrations  models.py  tests.py  views.py
 migrations/
 __init__.py
 ```
-* Do project settings,
+In above,
+* 
+### Do project settings,
 Add app to the project by editing newproject/settings.py file with appname,
 ```
 INSTALLED_APPS = [
@@ -222,7 +224,7 @@ class employees(model.Model):
         return self.firstname
 ```
 
-* Now register your model in admin.py<br>
+### Now register your model in admin.py<br>
 Register the model that you created in webapp/models.py by editing webapp/admin.py
 ```
 # -*- coding: utf-8 -*-
@@ -236,7 +238,8 @@ admin.site.register(employees)
 
 # Register your models here.
 ```
-* Migrate the table,
+
+### Migrate the table,
 Run below command from newproject/
 ```
 $ python manage.py makemigrations
@@ -249,12 +252,12 @@ $ python manage.py migrate
 ```
 This basically creates your table with current structure and feeds the all the details provided in models.py
 
-* Create superuser<br>
+### Create superuser<br>
 Run below command to create super user and it prompts you for user, email, password.
 ```
 $ python manage.py createsuperuser
 ```
-* almost done, start the server <br>
+### almost done, start the server <br>
 Start the web server from newproject/ folder as shown below,
 ```
 $ python manage.py runserver
@@ -267,7 +270,7 @@ http://127.0.0.1:8000/admin/
 ```
 Django prompts you with login page(enter the super user which was created), after successful login, you will be able to view admin/users list and employees table structure, also provides option to add.
 
-* have data in the form JSON,
+### have data in the form JSON,
 Create serializer to convert data into JSON format. Write a file webapp/serializers.py,
 ```
 from rest_framework import serializers
@@ -280,7 +283,7 @@ class employeesSerializers(serializers.ModelSerializer):
         fields = '__all__'      # this is to get all fields from employees class
 ```
 
-* next step is to prepare views.py
+### next step is to prepare views.py
 views.py is to setup what to display when this webapp app is used,
 ```
 # -*- coding: utf-8 -*-
@@ -310,7 +313,7 @@ class employeeList(APIView):
 ```
 This will return JSON when any GET request is called and it is for reading purpose. You can also extend post() function for write purpose meaning creating a resource.
 
-* next step is to link views.py from urls.py ( from newproject )<br>
+### next step is to link views.py from urls.py ( from newproject )<br>
 
 In urls.py you need to include views of webapp, also include url as in the form of regular expression and the file content looks as,
 ```
