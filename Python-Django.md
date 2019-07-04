@@ -3,6 +3,8 @@ This wiki page is provide the information about building REST api in python,
 1. REST API
 1. Type of requests
 1. Django
+1. Django with html
+1. FAQ
 
 # API
 * API refers to Application Programming Interface.
@@ -297,6 +299,53 @@ Data returned via making request in POSTMAN,
 ]
 ```
 
+# Django with html
+To write html page for APP, you need to create templates directory within APP directory. So considering if project name is DEMOPROJECT, and app name is DEMOAPP, then directory creation is like `DEMOPROJECT/DEMOAPP/templates/`
+
+Now again you need to create DEMPAPP folder inside templates `DEMOPROJECT/DEMOAPP/templates/DEMOAPP`
+
+You are ready to create html file `DEMOPROJECT/DEMOAPP/templates/DEMOAPP/hi.html`,
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>First HTML page</title>
+</head>
+<body>
+    <h1>Hi</h1>
+</body>
+</html>
+```
+
+Ensure that settings.py of project is added with this DEMOAPP,
+```
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'DEMOAPP'
+]
+```
+
+Now create views.py as like below,
+```
+# -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.shortcuts import render
+
+from django.http import HttpResponse
+
+# Create your views here.
+
+def hi(request):
+    #return HttpResponse('<h1>THIS IS MY HOME PAGE<h1>')
+    return render(request,'DEMOAPP/hi.html')
+```
 
 # FAQ :
 ### 1. After you hook app url into project url file, you might below error that it cannot find path or include module,
@@ -354,3 +403,35 @@ The fix is that i should keep DEMOAPP.urls inside '',
 ```
     url('', include(DEMOAPP.urls)),
 ```
+
+### 3. If you get "permission denied error Error no - 13" while trying to use html,
+
+Error page while trying to access html,
+```
+
+```
+settings.py
+```
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'DEMOAPP.apps.DemoappConfig'
+]
+```
+Then edit settings.py to,
+```
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'DEMOAPP'
+]
+```
+As settings.py should have full access to DEMOAPP.
