@@ -184,7 +184,10 @@ TEMPLATE_DIRS = (
 '<workspace>/django_project/templates/',
 )
 ```
-Templates are basically a front end or a view which is displayed to the user.
+Templates are basically a front end or a view which is displayed to the user. We need not to configure anything for this in settings.py as it was done automatically by Django.
+
+### Forms
+Django provides a powerful form library that handles rendering forms as HTML, validating user-submitted data and converting that data to native Python types. It handles all your security and html everything inside it.
 
 # Djano environment setup 
 Setup virtual environment and activate it first.
@@ -588,3 +591,24 @@ INSTALLED_APPS = [
 ]
 ```
 As settings.py should have full access to DEMOAPP.
+
+### 4. what to do when you start the server, it says information that "You have <num> unapplied migrations(s)"
+The message would probably look like
+```
+$ python.exe .\manage.py runserver
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 13 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, auth, contenttypes, sessions.
+Run 'python manage.py migrate' to apply them.
+July 04, 2019 - 18:38:36
+Django version 1.11.22, using settings 'firstproject.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+```
+Fix : You need to run migration for apps to resolve this.
+```
+$ python manage.py makemigrations
+$ python manage.py migrate
+```
