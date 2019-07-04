@@ -79,6 +79,18 @@ HTTP DELETE http://www.appdomain.com/users/123
 HTTP DELETE http://www.appdomain.com/users/123/accounts/456
 ```
 
+# What is Django ?
+* Django is a high level and has a MVC-MVT styled architecture.
+* Django web framework is written on quick and powerful Python language.
+* Django has a open-source collection of libraries for building a fully functioning web application.
+
+# why do we need Django framework ?
+* Django is a Python web framework
+* A framework provides a structure and common methods to make the life of a web application developer much easider for building flexible, scalable and maintainable web applications.
+* Framework helps to build or develop repetitive tasks in single go as when you need to develop similar task again you don't have to spend same effort again.
+* A Python web framework is a code library that provide tools and libraries to simplify common web development operations.
+* Other advantages like built-in admin-panel, ORM helps in data operations.
+
 # Djano environment setup 
 Setup virtual environment and activate it first.
 
