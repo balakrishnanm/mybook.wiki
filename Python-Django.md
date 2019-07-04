@@ -183,7 +183,12 @@ migrations/
 __init__.py
 ```
 In above,
-* 
+* admin.py - as this is for the purpose admin panel functionality.
+* apps.py - apps configuration with name of it.
+* models.py - contains database and meta data.
+* tests.py - for creating any test-cases.
+* views.py - basically for presentation as part of MVC.
+
 ### Do project settings,
 Add app to the project by editing newproject/settings.py file with appname,
 ```
@@ -200,7 +205,7 @@ INSTALLED_APPS = [
 ```
 In above, app name is webapp, rest_framework.
 
-* Next is to create model for your app, <br>
+### Next is to create model for your app, 
 Models defines the structure of stored data including the field types and possibly also their maximum size, default values, selection list options, help text for documentation, label text for forms, etc., The selection of the model is independent of the underlying database - you can choose one of several as part of your project settings. Once you have chosen what database you want to use, you don't need to talk to it directly at all - you just write your model structure and other code, and Django handles all the dirty work of communicating with the database for you.
 
 Before start coding, good practice is to think about what data we want to store and relationships between the different objects.
