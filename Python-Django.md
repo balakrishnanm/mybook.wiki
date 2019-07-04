@@ -296,3 +296,61 @@ Data returned via making request in POSTMAN,
     }
 ]
 ```
+
+
+# FAQ :
+### 1. After you hook app url into project url file, you might below error that it cannot find path or include module,
+
+import in urls.py of project
+```
+from django.urls import path, include
+```
+
+error thrown after server process started :
+```
+  File "C:\dev\fsreporter\python-test\fsreporter\temp\django\DEMOPROJECT\DEMOPROJECT\urls.py", line 18, in <module>
+    from django.urls import include
+ImportError: cannot import name include
+```
+
+Fix : This is because we are confused with django 1.x and django 2.x. So find the version of django that you are using by,
+```
+PS C:\dev\fsreporter\python-test\fsreporter\temp\django\DEMOPROJECT> python.exe -m django --version
+1.11.22
+```
+Then for 1.x version, you need to import modules like below
+```
+from django.conf.urls import include
+```
+Also in 1.x it doesn't have path() function so go with url() function.
+```
+urlpatterns = [
+    url(r'^admin/', admin.site.urls),
+    url('', include(DEMOAPP.urls)),
+]
+```
+Reference : https://stackoverflow.com/questions/51719381/importerror-cannot-import-name-include?rq=1
+
+### 2. Server throws error as "Module has no attribute 'urls'" for lines related to adapting APP into urls.py of project,
+The error is,
+```
+  File "C:\dev\fsreporter\python-test\fsreporter\temp\django\DEMOPROJECT\DEMOPROJECT\urls.py", line 23, in <module>
+    url('', include(DEMOAPP.urls)),
+AttributeError: 'module' object has no attribute 'urls'
+```
+urls.py of project,
+```
+from django.conf.urls import url
+from django.contrib import admin
+from django.conf.urls import include
+import DEMOAPP
+
+urlpatterns = [
+    url(r'^admin/', admin.site.urls),
+    url('', include(DEMOAPP.urls)),
+]
+```
+The fix is that i should keep DEMOAPP.urls inside '',
+```
+    url('', include(DEMOAPP.urls)),
+```
