@@ -153,6 +153,7 @@ Then follow the below steps,
 # pip install django
 # pip install djangorestframework
 ```
+For Python 2.7 recommended to install Django=1.11.x version( at this point of time ).
 * Start project
 ```
 # django-admin startproject newproject
