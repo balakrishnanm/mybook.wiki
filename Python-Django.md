@@ -80,9 +80,11 @@ HTTP DELETE http://www.appdomain.com/users/123/accounts/456
 ```
 
 # What is Django ?
-* Django is a high level and has a MVC-MVT styled architecture.
+* Django is a high level and has a MVC-MVT(Model View Template) styled architecture.
 * Django web framework is written on quick and powerful Python language.
 * Django has a open-source collection of libraries for building a fully functioning web application.
+
+Django is used for creating web application.  Helps web developer to develop flexible, scalable , maintainable web application. This is a software backed up by a database and it includes some interactivity that operates through a browser. so Django provides structure and common methods to do web development. 
 
 # why do we need Django framework ?
 * Django is a Python web framework
@@ -91,8 +93,30 @@ HTTP DELETE http://www.appdomain.com/users/123/accounts/456
 * A Python web framework is a code library that provide tools and libraries to simplify common web development operations.
 * Other advantages like built-in admin-panel, ORM helps in data operations.
 
+# Features of Django :
+* FAST - Easy to code
+* FULLY LOADED - Contains numerous libraries.
+* SECURE - very secure and it is critical factor for any web development.
+* SCALABLE - Divides entire project into multiple components or applications and that eases any future enhancements in existing component or adding new feature.
+
+# Django MVC-MVT Pattern
+MVC - Model View Controller
+MVT - Model View Template
+
+Model - Represents database or maintaining or storing project data
+
 # Djano environment setup 
 Setup virtual environment and activate it first.
+
+                                                      Request
+                                                          |
+           +-----------------+                 +----------v---------+
+           |     View        <-----------------|                    |
+           +-----------------+                 |   Controller       |
+                                               +--------------------+
+           +-----------------+                            |
+           |     Model       <-----------------------------
+           +-----------------+
 
 Then follow the below steps,
 * To write REST API using django framework, first install the required packages,
