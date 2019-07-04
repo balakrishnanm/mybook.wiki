@@ -11,7 +11,7 @@ This wiki page is provide the information about building REST api in python,
 * An API make it easier for developers to use certain technologies in building applications by using certain predefined operations.
 
 # REST
-* It describes an architecture which stands for REpresentational State Transfer
+* It describes an architecture which stands for REpresentational State Transfer. So that it transfers the state of a object to client/browser as a response to request.
 * It is used for web based architecture for data communication.
 * It uses HTTP to make calls between machines.
 
@@ -97,6 +97,12 @@ newproject/
 __init__.py  settings.py  urls.py  wsgi.py
 ```
 With djano we can start webserver on a system without installing anything additionally.
+
+The purpose of files generated using django-admin, <br>
+1. settings.py -  consists of all the settings that are necessary for the current project.
+1. urls.py - consists of all the URL declarations of this project.
+1. wsgi.py - wsgi stands for Web Server gateway Interface. for web servers to forward requests to web applications 
+
 * Create the apps
 ```
 # python manage.py startapp webapp
