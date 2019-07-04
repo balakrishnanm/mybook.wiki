@@ -100,13 +100,11 @@ Django is used for creating web application.  Helps web developer to develop fle
 * SCALABLE - Divides entire project into multiple components or applications and that eases any future enhancements in existing component or adding new feature.
 
 # Django MVC-MVT Pattern
-MVC - Model View Controller
-MVT - Model View Template
 
-Model - Represents database or maintaining or storing project data
-
-# Djano environment setup 
-Setup virtual environment and activate it first.
+### MVC - Model View Controller
+Model - This is basically represents database or maintaining or storing project data
+View - This is used for the presentation part or displays the requested portion of data to the user.
+Controller - Controller regulates the interaction between the Model and View.
 
                                                       Request
                                                           |
@@ -117,6 +115,37 @@ Setup virtual environment and activate it first.
            +-----------------+                            |
            |     Model       <-----------------------------
            +-----------------+
+
+
+### MVT - Model View Template
+Model - This is basically represents database or maintaining or storing project data
+View - This is used for the presentation part or displays the requested portion of data to the user.
+Template - This is how you can represent the data to the user.
+
+Django itself is a controller so doesn't need a additional controller and that is the main advantage.
+
+                         +----------+
+        { User } <-----> |  Django  |
+                         +----^-----+                      +-----------+
+                              |                            ^  Model    |
+                              |                           /+-----------+ 
+                         +----V-----+      +----------+ <
+                         |   URL    <------>   View   |
+                         +----------+      +----------+<
+                                                          \+------------+
+                                                           V  Template  |
+                                                           +------------+
+
+So in above,
+* Model - Represents database or where your data is stored,
+* Template - web application front end
+* View - To connect Model and Template to a URL, we need to have view
+* Django - It's a middle man between user and URL helps user to connect to a requested URL.
+
+# Djano environment setup 
+Setup virtual environment and activate it first.
+
+
 
 Then follow the below steps,
 * To write REST API using django framework, first install the required packages,
