@@ -167,9 +167,10 @@ __init__.py  settings.py  urls.py  wsgi.py
 With djano we can start webserver on a system without installing anything additionally.
 
 The purpose of files generated using django-admin, <br>
-1. settings.py -  consists of all the settings that are necessary for the current project.
-1. urls.py - consists of all the URL declarations of this project.
-1. wsgi.py - wsgi stands for Web Server gateway Interface. for web servers to forward requests to web applications 
+1. settings.py -  consists of all the settings or configurations that are necessary for the current project.
+1. urls.py - consists of all the links of your project and the function to call.
+1. wsgi.py - wsgi stands for Web Server gateway Interface. for web servers to forward requests to web applications. It is an entry point for WSGI-compatible web services to serve your project.
+1. manage.py - It is a commnad line utility that lets you interact with the Django project.
 
 * Create the apps
 ```
