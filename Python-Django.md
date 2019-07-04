@@ -91,7 +91,7 @@ Django is used for creating web application.  Helps web developer to develop fle
 * A framework provides a structure and common methods to make the life of a web application developer much easider for building flexible, scalable and maintainable web applications.
 * Framework helps to build or develop repetitive tasks in single go as when you need to develop similar task again you don't have to spend same effort again.
 * A Python web framework is a code library that provide tools and libraries to simplify common web development operations.
-* Other advantages like built-in admin-panel, ORM helps in data operations.
+* Other advantages like built-in admin-panel, ORM helps in data operation and also the in-build database sqlite.
 
 # Features of Django :
 * FAST - Easy to code
@@ -142,6 +142,50 @@ So in above,
 * View - To connect Model and Template to a URL, we need to have view
 * Django - It's a middle man between user and URL helps user to connect to a requested URL.
 
+# Components of Django
+### ORM 
+ORM stands for Object-relational Mapper. Define your data models entirely in Python. You get a rich, dynamic database-access API for free but you can still write SQL if needed.
+```
+from django.db import models
+
+class employees(models.Model):
+    firstname = models.CharField(max_length=10)
+    lastname = models.CharField(max_length=10)
+
+    def _str_(self):
+        return self.firstname
+```
+Uses this basically you can design your own data model. It is a library that automatically translates the data stored in relational database into objects. In above, the model is employees with fields such as firstname and lastname with respective field types.
+
+### URLs and Views
+Like a table of contents for your app, it contains a simple mapping between URL patterns and your views.
+
+URL<br>
+```
+from django.conf.urls import url
+from . import views
+
+urlpatterns = [
+    url(r'^$'.views.index, name='index'),
+]
+```
+ 
+Mapping views from URL<br>
+```
+from Django.shortcuts import render
+def index(request):
+    return HttpResponse("<h2>Hey!Welcome to Django tutorial</h2>")
+```
+
+### Templates 
+Templates are designed to feel comfortable and for those who work with HTML, like designers and front-end developers.
+```
+TEMPLATE_DIRS = (
+'<workspace>/django_project/templates/',
+)
+```
+Templates are basically a front end or a view which is displayed to the user.
+
 # Djano environment setup 
 Setup virtual environment and activate it first.
 
@@ -167,7 +211,7 @@ __init__.py  settings.py  urls.py  wsgi.py
 With djano we can start webserver on a system without installing anything additionally.
 
 The purpose of files generated using django-admin, <br>
-1. settings.py -  consists of all the settings or configurations that are necessary for the current project.
+1. settings.py -  consists of all the settings or configurations that are necessary for the current project. Secret key is the important thing, not recommended to keep in repository and this is mainly used for encryption for session.
 1. urls.py - consists of all the links of your project and the function to call.
 1. wsgi.py - wsgi stands for Web Server gateway Interface. for web servers to forward requests to web applications. It is an entry point for WSGI-compatible web services to serve your project.
 1. manage.py - It is a commnad line utility that lets you interact with the Django project.
