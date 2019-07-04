@@ -346,6 +346,40 @@ def hi(request):
     #return HttpResponse('<h1>THIS IS MY HOME PAGE<h1>')
     return render(request,'DEMOAPP/hi.html')
 ```
+Also the hint is that use bootstrap website to use styles `https://getbootstrap.com/`
+
+Final html file looks like,
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home page</title>
+    <style>
+        table,th,td {border: 1px solid black;}
+    </style>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+    <h1>Welcome to Django website</h1>
+    <h2>This is my website</h2>
+    <ul>
+        <li>Python</li>
+        <li>JAVA</li>
+    </ul>
+    <table style="width:30%">
+        <tr>
+            <th>Python</th>
+            <th>JAVA</th>
+        </tr>
+        <tr>
+            <td>Visual Code</td>
+            <td>Eclipse</td>
+        </tr>
+    </table>
+</body>
+</html>
+```
 
 # FAQ :
 ### 1. After you hook app url into project url file, you might below error that it cannot find path or include module,
