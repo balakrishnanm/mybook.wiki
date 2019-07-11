@@ -189,6 +189,51 @@ Templates are basically a front end or a view which is displayed to the user. We
 ### Forms
 Django provides a powerful form library that handles rendering forms as HTML, validating user-submitted data and converting that data to native Python types. It handles all your security and html everything inside it.
 
+Consider firstproject is project and firstapp is your application.
+
+Create your forms in views.py. Instead of HttpResponse, you have to call render function with request,forms and dictionary as arguments as shown below,
+
+```
+# -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.shortcuts import render
+
+from django.http import HttpResponse
+
+# Create your views here.
+
+def index(request):
+    form = RegistrationForm()
+    context={
+        'myregistrationform':form
+    }
+    return HttpResponse('<h2>Hey everyone, welcome to my django tutorial</h2>')
+```
+
+Then create html file from firstapp as 'templates/firstapp/index.html',
+```
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>         
+        </title>
+    </head>
+    <body>
+        <form class="" action="{url 'index'}" method="post`">
+            {% csrf_token%}
+            {{ myregistrationform.as_p }}
+            <input type="submit" value="Register">
+        </form>
+    </body>
+</html>
+```
+Then create forms.py under firstapp,
+```
+
+```
+
 # Djano environment setup 
 Setup virtual environment and activate it first.
 
@@ -611,4 +656,12 @@ Fix : You need to run migration for apps to resolve this.
 ```
 $ python manage.py makemigrations
 $ python manage.py migrate
+```
+
+## 5. Important hint is that you need to specify url patterns in urls.py as,
+You need to be little careful on the variable that you mention here `urlpatterns`
+```
+urlpatterns=[
+    url(r'^$',views.index,name="index"),
+]
 ```
