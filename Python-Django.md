@@ -208,7 +208,7 @@ def index(request):
     context={
         'myregistrationform':form
     }
-    return HttpResponse('<h2>Hey everyone, welcome to my django tutorial</h2>')
+    return render(request,'firstapp/index.html',context)
 ```
 
 Then create html file from firstapp as 'templates/firstapp/index.html',
@@ -231,8 +231,57 @@ Then create html file from firstapp as 'templates/firstapp/index.html',
 ```
 Then create forms.py under firstapp,
 ```
+from django import forms
 
+class RegistrationForm(forms.Form):
+    first_name = forms.CharField(max_length=20)
+    last_name = forms.CharField(max_length=20)
+    email = forms.EmailField()
 ```
+
+After this, you need to run migrations,
+```
+$ python manage.py migrate
+```
+NOTE : always monitor error/warnings/messages displayed in output of django server.
+
+start the django server,
+```
+$ python manage.py runserver
+```
+Open the url like `http://127.0.0.1:8000/firstapp/`
+
+### Authentication
+Django comes with the fully secured authentication system. It handles users, accounts, permissions and cookie-based user sessions.
+
+### Admin
+It is the most powerful part that reads metadata in your models to provide a powerful and production-ready interface that can be used to manage content on your site.
+
+For admin, you need to first create the super user,
+```
+$ python manage.py createsuperuser
+Username (leave blank to use 'balakrishnanm'): testabc
+Email address:
+Password:
+Password (again):
+This password is too short. It must contain at least 8 characters.
+This password is too common.
+Password:
+Password (again):
+Superuser created successfully.
+```
+Now open admin panel `http://127.0.0.1:8000/admin/` and login with super user which is just created. In admin panel, you can manage addition/deletion of user accounts and groups.
+
+### Internationalization
+Django offers full support for translating text into different languages, locale specific formatting of dates, times, numbers and time zones.
+
+### Security
+Django provides multiple protection against 
+* Clickjacking
+* Cross-site scripting
+* Cross site request forgery(CSRF)
+* SQL injection
+* Remote code execution
 
 # Djano environment setup 
 Setup virtual environment and activate it first.
