@@ -557,7 +557,7 @@ urlpatterns = [
 ```
 The fix is that i should keep DEMOAPP.urls inside '',
 ```
-    url('', include(DEMOAPP.urls)),
+    url('', include('DEMOAPP.urls')),
 ```
 
 ### 3. If you get "permission denied error Error no - 13" while trying to use html,
