@@ -67,7 +67,7 @@ HTTP POST http://www.appdomain.com/users/123/accounts
 
 # DELETE
 DELETE APIs are used to delete resources ( identified by the Request-URI).
-A successful response of DELETE requests SHOULD be HTTP response code 200 ( OK )  if the response includes an entity describing the status, 202 ( Accepted ) if the action has been queued, or 204 ( No Content ) if the action has been performed but the response include an entity.
+A successful response of DELETE requests SHOULD be HTTP response code 200 ( OK )  if the response includes an entity describing the status, 202 ( Accepted ) if the action has been queued, or 204 ( No Content ) if the action has been performed but the response does not include an entity.
 
 DELETE operations are idempotent, if you DELETE a resource, it's removed from the collection of resource. Repeatedly calling DELETE API on that resource will not change the outcome - however calling DELETE on a resource second time will return a 404.
 
