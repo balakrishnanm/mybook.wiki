@@ -15,6 +15,12 @@
       <li><a href="https://github.com/balakrishnanm/mybook/wiki/Observer-Pattern">Observer Pattern</a></li>
    </ul>
   </li>
+  <li>Python Django
+   <ul>
+      <li><a href="https://github.com/balakrishnanm/mybook/wiki/Python-Django">How to django rest framework</a></li>
+      <li><a href="https://github.com/balakrishnanm/mybook/wiki/Django-Authentication">How to enable Authentication</a></li>
+   </ul>
+  </li>
   <li>Git and Github
    <ul>
       <li><a href="https://github.com/balakrishnanm/mybook/wiki/Git-and-GitHub">Git and Github</a></li>
