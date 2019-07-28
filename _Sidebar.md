@@ -19,6 +19,7 @@
    <ul>
       <li><a href="https://github.com/balakrishnanm/mybook/wiki/Python-Django">Django rest framework</a></li>
       <li><a href="https://github.com/balakrishnanm/mybook/wiki/Django-Authentication">Authentication</a></li>
+      <li><a href="https://github.com/balakrishnanm/mybook/wiki/Django-Logging">Logging</a></li>
    </ul>
   </li>
   <li>Git and Github
