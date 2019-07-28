@@ -17,8 +17,8 @@
   </li>
   <li>Python Django
    <ul>
-      <li><a href="https://github.com/balakrishnanm/mybook/wiki/Python-Django">How to django rest framework</a></li>
-      <li><a href="https://github.com/balakrishnanm/mybook/wiki/Django-Authentication">How to enable Authentication</a></li>
+      <li><a href="https://github.com/balakrishnanm/mybook/wiki/Python-Django">Django rest framework</a></li>
+      <li><a href="https://github.com/balakrishnanm/mybook/wiki/Django-Authentication">Authentication</a></li>
    </ul>
   </li>
   <li>Git and Github
