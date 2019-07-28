@@ -72,5 +72,118 @@ INSTALLED_APPS = [
 
 Now the authentication is enabled and when you try to access,
 ```
+$ curl.exe -v -X GET -i http://127.0.0.1:10201/confighandler/globalparams
+Note: Unnecessary use of -X or --request, GET is already inferred.
+*   Trying 127.0.0.1...
+* TCP_NODELAY set
+* Connected to 127.0.0.1 (127.0.0.1) port 10201 (#0)
+> GET /confighandler/globalparams HTTP/1.1
+> Host: 127.0.0.1:10201
+> User-Agent: curl/7.55.1
+> Accept: */*
+>
+* HTTP 1.0, assume close after body
+< HTTP/1.0 401 Unauthorized
+HTTP/1.0 401 Unauthorized
+< Date: Sun, 28 Jul 2019 12:26:07 GMT
+Date: Sun, 28 Jul 2019 12:26:07 GMT
+< Server: WSGIServer/0.1 Python/2.7.13
+Server: WSGIServer/0.1 Python/2.7.13
+< Content-Length: 58
+Content-Length: 58
+< Vary: Accept
+Vary: Accept
+< Allow: GET, POST, PUT, DELETE, HEAD, OPTIONS
+Allow: GET, POST, PUT, DELETE, HEAD, OPTIONS
+< X-Frame-Options: SAMEORIGIN
+X-Frame-Options: SAMEORIGIN
+< Content-Type: application/json
+Content-Type: application/json
+< WWW-Authenticate: Token
+WWW-Authenticate: Token
+
+<
+{"detail":"Authentication credentials were not provided."}* Closing connection 0
 ```
-Now to create the token with username and password, 
+Now we will create a dedicated end point to create token for the given username and password. First in urls.py of your project,
+```
+from rest_framework.authtoken import views
+
+urlpatterns = [
+    ...
+    url(r'api-token-auth/', views.obtain_auth_token, name='api-token-auth')
+]
+```
+Because including authtoken in settings.py have a new model, so migrate `python manage.py migrate` first and run the server ( server port is optional parameter, we took 10201 as an example ) .
+
+This url `http://127.0.0.1:10201/api-token-auth/`, you can not call it from browser as you would get error like because to create token you need to make POST request but browser makes GET request,
+```
+{"detail":"Method \"GET\" not allowed."}
+```
+So try POST request using curl or postman with the user ( created on django - it might be the user created with createsuperuser command ) as,
+```
+$ curl.exe -v -X POST -d "username=admin&password=admin123" -i http://127.0.0.1:10201/api-token-auth/
+Note: Unnecessary use of -X or --request, POST is already inferred.
+*   Trying 127.0.0.1...
+* TCP_NODELAY set
+* Connected to 127.0.0.1 (127.0.0.1) port 10201 (#0)
+> POST /api-token-auth/ HTTP/1.1
+> Host: 127.0.0.1:10201
+> User-Agent: curl/7.55.1
+> Accept: */*
+> Content-Length: 32
+> Content-Type: application/x-www-form-urlencoded
+>
+* upload completely sent off: 32 out of 32 bytes
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+HTTP/1.0 200 OK
+< Date: Sun, 28 Jul 2019 12:35:35 GMT
+Date: Sun, 28 Jul 2019 12:35:35 GMT
+< Server: WSGIServer/0.1 Python/2.7.13
+Server: WSGIServer/0.1 Python/2.7.13
+< X-Frame-Options: SAMEORIGIN
+X-Frame-Options: SAMEORIGIN
+< Content-Type: application/json
+Content-Type: application/json
+< Content-Length: 52
+Content-Length: 52
+< Allow: POST, OPTIONS
+Allow: POST, OPTIONS
+
+<
+{"token":"ff0778bee7fd755a4c09d2e2652c5690f20bc263"}* Closing connection 0
+```
+Now you have the new token for the user admin, run curl with token as,
+```
+> curl.exe -v -H "Authorization: Token ff0778bee7fd755a4c09d2e2652c5690f20bc263" -i http://127.0.0.1:10201/confighandler/globalparams
+*   Trying 127.0.0.1...
+* TCP_NODELAY set
+* Connected to 127.0.0.1 (127.0.0.1) port 10201 (#0)
+> GET /confighandler/globalparams HTTP/1.1
+> Host: 127.0.0.1:10201
+> User-Agent: curl/7.55.1
+> Accept: */*
+> Authorization: Token ff0778bee7fd755a4c09d2e2652c5690f20bc263
+>
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+HTTP/1.0 200 OK
+< Date: Sun, 28 Jul 2019 12:41:48 GMT
+Date: Sun, 28 Jul 2019 12:41:48 GMT
+< Server: WSGIServer/0.1 Python/2.7.13
+Server: WSGIServer/0.1 Python/2.7.13
+< Vary: Accept
+Vary: Accept
+< X-Frame-Options: SAMEORIGIN
+X-Frame-Options: SAMEORIGIN
+< Content-Type: application/json
+Content-Type: application/json
+< Content-Length: 228
+Content-Length: 228
+< Allow: GET, POST, PUT, DELETE, HEAD, OPTIONS
+Allow: GET, POST, PUT, DELETE, HEAD, OPTIONS
+
+<
+[{"id":19,"json_data":"{\r\n        \"str_name\": \"FSMON12\",\r\n        \"int_max_allowed_runtime\": 4*60*60,\r\n        \"int_report_all_clients_flag\": True,\r\n        \"str_configuration_file\": \"fsmon.toml\",\r\n    }"}]* Closing connection 0
+```
