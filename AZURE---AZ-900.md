@@ -47,3 +47,31 @@ one way is that regions contains multiple data-center so if any one fails to res
 It is the ability to recover from a failure
 * Recovering from a failure
 * Cloud services have disaster recovery built in
+* Disaster recovery options for various services
+
+## Econmoies of Scale
+* Allows to do more efficiently at a lower cost
+* Operate large scale more efficiently than smaller scale
+* Cloud provider purchase large amount of storage, virtual machine, etc and offer slices of those resources at a lower cost.
+
+## CapEx - Capital Expenses
+* Upfront costs - For example if you are building your own data centre you are going to buy your own server, storage, networking devices, backup and you need to pay persona etc.,
+* Creates challenges for a new company or division
+* Predictable fixed costs
+* Value decreases over time
+* Resources can be a loss
+
+## OpEx - Operational Expenditure
+* Ongoing billing costs
+* Pay for the product or service as it is used. For exapmple we pay for Office365, Azure services, google account, 
+* Test before committing. This is the advantage of this model such as test server application or new program etc without the upfront costs of buying all those equipments.
+* Great for agile environments.
+* Delete the resource when the task is done
+
+## Consumption Based Model
+* Used by cloud service providers
+* Only pay for what is used
+* No upfront costs
+* Stop pyaing for services that are no longer required.
+
+
