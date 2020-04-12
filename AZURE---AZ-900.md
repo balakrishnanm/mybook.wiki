@@ -74,4 +74,106 @@ It is the ability to recover from a failure
 * No upfront costs
 * Stop pyaing for services that are no longer required.
 
+## Terms
 
+* IaaS - Infrastructure as a Service
+* PaaS - Platform as a service
+* SaaS - Software as a service
+
+### Other Terms
+* BaaS -  Backup as a service
+* DaaS - Database as a service
+* IDaaS - Identify as a service
+
+### IaaS 
+* Hosted by a cloud service provider
+* Service provider is responsible for the infrastructure
+* Customer is responsible for the operating systems, configuration and backups
+* Pay for what is used
+
+### PaaS
+* Prebuilt services provided by the service provider
+* Web apps, databases and analytics,
+* Service provider is responsible for infrastructure, operating systems, management and backups
+* Customers are responsible for their applications
+
+### SaaS 
+* Centrally hosted software by the cloud service provider. Example Office 365 and Gmail
+* Typically requires subscription
+
+### When to use which level
+Take SaaS and check if that meets your requirement, if answer is No go to PaaS and check for the same, if answer is No then go to IaaS.
+
+## Public, Private and Hybrid Cloud Models
+
+### Private Cloud ( For example, it's like a House )
+* We own and maintain the data center
+* We are responsible for everything
+* Single client(the organization)
+* Single client
+* Access over a private network
+* Higher cost
+* Dedicated Infrastructure
+* Skilled personal
+* Responsible for the entire infrastructure
+* Highly secure
+
+### Public Cloud-  Apartment
+* Service provider owns and maintains the data center
+* They are responsible for everything
+* Public access is allowed via the internet
+* Shared infrastructure
+* Easy to deploy
+* Reliable
+* Multiple clients
+* Low cost
+Hybrid Cloud - Condo unit
+* Combination of private and public cloud
+* We can leverage the benefits of a public offering, including reduced costs and overhead.
+* Specify the location of resources
+* Combines public and private cloud
+* Separate workloads between public and private
+
+## Core Azure Architectural Components
+
+### Geographies
+* Ensures data residency and compliance boundaries are met
+* Contains two or more regions
+* Customers can select where data is stored
+* Five geographies: Americas, Europe, Asia Pacific, Middle East and Africa.
+
+### Regional pairs
+* Only one region is updated at a time
+* Data resides in the same geography
+
+### Special regions
+* Us government
+ Various US government regions
+* 21Vianet controlled
+ China East and China North
+* T-Systems German data trustee
+
+### Availability Zones
+* Physically separate location within an Azure region
+* Each zone has independent cooling, power and networking
+* Three zones per region
+* Protects against data center failures
+* Optional service
+
+### Availability Sets
+* Ensure that a virtual machine is online during maintenance or failure
+* A virtual machine is assigned to an update domain and a fault domain
+* Only one update domain would be updated at a time
+* Fault domains provide physical isolation in the data center
+* 
+### Resource Groups
+Deploy, manage and monitor resources in a group
+
+### Azure Resource Manager
+* Management layer is used to access and manage azure resources
+* Create, update, delete, organize, manage, control, and tag resources in the Azure subscription.
+* Accessed using the Azure portal, Azure PowerShell, Azure Command Line Interface(CLI), or REST clients
+
+### Azure Marketplace
+* Partners, Solution, providers, and independent software vendors can offer customized solutions
+* 800+ solutions are currently available
