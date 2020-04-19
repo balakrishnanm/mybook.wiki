@@ -240,6 +240,29 @@ Azure compute provides an on-demand service for running cloud-based apps.
 * Provides filtering and routing of network traffic
 * By default a virtual network is contained to one region
 * Virtual network peering can be used to connect different regions
-* 
+
+### VPN Gateway
+* Used to connect on-premises resources to Azure over the public internet or to another Azure network
+* Traffic is encrypted
+* Only one VPN gateway is allowed per virtual network 
+
+### Load Balancer
+* Load balancer distributes the traffic in, out and within the network
+* Provides low latency and high throughput
+* Public and private :
+  1. Public is exposed to internet and manages internet traffic
+  1. Private is internal and manages internal traffic only
+
+#### Application Gateway - Another type of Load balancer
+* Load balances web traffic only to web applications
+* Routes traffic based on source/destination IP address and port
+* Supports URL based routing
+  1. Traffic routed based on the url
+* Plus much more
+
+### Content Delivery Network ( CDN )
+* Globally distributed servers used to efficiently deliver web content in the users region
+* Content is cached to minimize latency
+* Typically used when high bandwidth is required. For example multimedia content, 
 
 
