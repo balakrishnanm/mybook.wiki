@@ -177,3 +177,59 @@ Deploy, manage and monitor resources in a group
 ### Azure Marketplace
 * Partners, Solution, providers, and independent software vendors can offer customized solutions
 * 800+ solutions are currently available
+
+## Azure compute ( core product )
+
+Azure compute provides below,
+### Four common services
+* VMs
+* VM scale sets
+* Azure app services
+* Serverless computing
+
+### Common resources
+* Disks
+* Processors
+* Memory
+* Operating systems
+* Networking
+
+Azure compute provides an on-demand service for running cloud-based apps.
+
+### Virtual Machines
+* Infrastructure as a service
+* Physical computer that is virtualized
+* Includes an operating system, virtual processor, storage and networking.
+* Managed the same as a physical machine.
+* Great option for customized software
+
+### Virtual Machine Scale Sets
+* Identical virtual machines
+* Provide high quality
+* Automatic scalability and load balancing
+* Used in large-scale instances
+* Seasonal or sporting events
+
+### Azure app service
+* Platform as a service
+* Build enterprise-grade web, mobile and API app on any platform
+* Azure provides a fully managed secure and scalable platform
+
+### Azure functions - app service
+* Run small pieces of code instead of a full app
+* Event, timer, message, or another trigger driven event
+* Typical usage scenarios: IoT, processing data and more
+
+### Containers
+* Slimmed down version of a virtual machine
+* Do not include an operating system that can be managed, but the operating system files can be referenced to run an application.
+* Include libraries to run an application
+
+### Azure services for containers
+* Azure container instances
+* Upload your container to azure for execution
+* Platform as a service offering
+* Azure kubernette service
+* An orchestrator used to manage and update large numbers of containers
+
+
