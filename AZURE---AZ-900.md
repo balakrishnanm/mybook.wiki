@@ -180,7 +180,7 @@ Deploy, manage and monitor resources in a group
 
 ## Azure compute ( core product )
 
-Azure compute provides below,
+Azure compute is the backbone of any Azure infrastructure implementation and details are provided below,
 ### Four common services
 * VMs
 * VM scale sets
@@ -203,7 +203,7 @@ Azure compute provides an on-demand service for running cloud-based apps.
 * Managed the same as a physical machine.
 * Great option for customized software
 
-### Virtual Machine Scale Sets
+### Virtual Machine Scale Sets ( bunch of virtual machines running at the same time )
 * Identical virtual machines
 * Provide high quality
 * Automatic scalability and load balancing
@@ -231,5 +231,15 @@ Azure compute provides an on-demand service for running cloud-based apps.
 * Platform as a service offering
 * Azure kubernette service
 * An orchestrator used to manage and update large numbers of containers
+
+## Azure Networking ( Core product )
+
+### Virtual Network ( VNet )
+* Isolate and segments Azure resources
+* VNet securely connects various Azure-resources and on-premises
+* Provides filtering and routing of network traffic
+* By default a virtual network is contained to one region
+* Virtual network peering can be used to connect different regions
+* 
 
 
