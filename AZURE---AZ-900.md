@@ -265,4 +265,77 @@ Azure compute provides an on-demand service for running cloud-based apps.
 * Content is cached to minimize latency
 * Typically used when high bandwidth is required. For example multimedia content, 
 
+## Azure pricing and support
 
+### Azure subcriptions
+* Allows resources to be created and managed
+* Links to Azure active directory for authentication and authorization
+* Multiple subscriptions can be created by the account holder
+
+#### Subscription options
+* Pay-As-You-Go ( which is billed monthly through credit card )
+* Azure Free Account
+  1. 12 months ( with limitations )
+  1. 260$ credit for a month
+  1. 25+ free services
+* Member offers
+
+#### Subscription consideration
+* Service limit for each subscription type
+* Service limit increases can be requested
+* Some service limits can not be increased
+
+#### Subscription billing boundary
+
+#### Subscription access control boundary
+* Like HR Subscription, IT Subscription
+
+### Management groups
+* Group Azure object in a collections
+  1. Subscriptions or other management groups
+* Manage policies, access, and compliance for the entire group
+
+### Azure planning and managements costs
+#### Purchasing options
+There are three ways we can purchase Azure
+#### Web Direct method
+* Purchase directly from the Azure website
+* Requires a credit card
+* Monthly billing
+#### Cloud Solution Provider method
+* Microsoft partner that offers Azure solutions
+* Billing is handled by the CSP
+* The CSP can help build the solution
+#### Enterprise Agreements
+* Large enterprises
+* Requires a signed contract with Microsoft
+* Commits to spending a specified on Azure services
+* Pays Annually
+### Factors Affecting Costs
+* Resource Type
+* Services
+* Locations
+## Billing Zones
+Used to predict costs for the data leaving the data center/zone. Microsoft charges for the data that leaves the data center.
+## Geographical Zones
+* Zone 1 - West US, East US and Europe
+* Zone 2 - Australia central, Japan west and Central India
+* Zone 3 - Brazil South Only
+* DE Zone 1 - Germany Central and Germany Northeast
+
+## Online Pricing Calculator - one way to predict cost
+* Build Custom Quotes
+* Save estimates
+* Provide examples
+This is only an estimate
+## Total Cost of Ownership Calculator - second method to predict cost
+* Online Calculator
+* Cost savings by migrating from on premises to Azure
+* Compare on-premises to Azure
+
+## Azure Cost Management
+* Analyze cloud costs
+* Create budgets
+* Optimize using recommendations
+* 
+ 
