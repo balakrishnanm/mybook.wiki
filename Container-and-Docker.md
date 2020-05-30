@@ -27,5 +27,8 @@ Control group provides the functionality and by leveraging it, you can enforce s
 * It's a powerful orchestration tool on top of your docker or any container runtime engine.
 * Service discovery, network, more into logging, scaling, monitoring, storage,extensibility - done better with Kubernetes.
 
+## Why not simply use some automation tools and run VMs ?
+<img src="https://github.tools.sap/gcs-backup-engineering/python-sampleproject/blob/images/screenshots/standard_code_documentation/docstring_function.png" width="500" height="250">
+<br>
 # Microservice
 * Small loosely coupled service is called microservice.
