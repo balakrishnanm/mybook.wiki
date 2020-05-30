@@ -26,11 +26,15 @@ Control group provides the functionality and by leveraging it, you can enforce s
 ## Why not simply use some automation tools and run VMs ?
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/container/images/comparision_vms_dockerd.jpg" width="500" height="250">
 <br>
-Container technology gives a flexibility for your application to run directly on Host OS kernel and additional software like hypervisor to split OS is not required instead our application directly use Host OS kernel to run containers. 
-Container is just another process which helps our application to run on host OS.
+
+* Container technology gives a flexibility for your application to run directly on Host OS kernel and additional software like hypervisor to split OS is not required instead our application directly use Host OS kernel to run containers. 
+* Container is just another process which helps our application to run on host OS.
+* The libraries in container will use Host OS kernal to run. Host OS doesnt know that there is a container, it understands like there is another process. 
+* When containers are created with Docker Runtime, it takes care of providing filesystem, memory, etc.,
 # Kubernetes
 * It's a powerful orchestration tool on top of your docker or any container runtime engine.
 * Service discovery, network, more into logging, scaling, monitoring, storage,extensibility - done better with Kubernetes.
+
 
 
 # Microservice
