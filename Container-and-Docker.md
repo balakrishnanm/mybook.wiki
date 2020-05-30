@@ -23,12 +23,13 @@ Control group provides the functionality and by leveraging it, you can enforce s
 * Docker offers portability, so that you can build your software/container once and run on any supporting platforms.
 * It offers reproducability, the same package/image can be used on multiple machines and multiple resources also possible with same image.
 * Container/Docker is a perfect fit for the Continuous Integration and Continuous Delivery.
+## Why not simply use some automation tools and run VMs ?
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/container/images/comparision_vms_dockerd.jpg" width="500" height="250">
+<br>
 # Kubernetes
 * It's a powerful orchestration tool on top of your docker or any container runtime engine.
 * Service discovery, network, more into logging, scaling, monitoring, storage,extensibility - done better with Kubernetes.
 
-## Why not simply use some automation tools and run VMs ?
-<img src="https://github.tools.sap/gcs-backup-engineering/python-sampleproject/blob/images/screenshots/standard_code_documentation/docstring_function.png" width="500" height="250">
-<br>
+
 # Microservice
 * Small loosely coupled service is called microservice.
