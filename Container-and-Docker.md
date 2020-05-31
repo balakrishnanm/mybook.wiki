@@ -9,7 +9,7 @@ A container is a standard unit of software that packages up code and all its dep
   - Assemble & Ship - Build with all dependencies on any compatible kernel and share the immutable result.
   - Deploy & Run - Focus on running an application - not the infrastructure.
 ## Linux Primitives
-The linux primitives used by container - chroot, namespace, cgroup, seccomp, 
+A Container is just a process bound by Linux Primitives. The linux primitives used by container - chroot, namespace, cgroup, seccomp, 
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/container/images/linux_primitives_used_by_container.jpg" width="500" height="250">
 <br>
 
@@ -47,6 +47,11 @@ cgroups commands :
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/container/images/seccomp.jpg" width="500" height="250">
 <br>
 
+## Creation of a container
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/container/images/create_container.jpg" height="250">
+<br>
+
 
 # Docker 
 * Docker is a container build engine and runtime. This is used to build containers and it provides runtime for creating container.
@@ -63,13 +68,13 @@ cgroups commands :
 * When containers are created with Docker Runtime, it takes care of providing filesystem, memory, etc.,
 * There are cases when microservices get containerized but database if huge it need not to be containerized and still containerized microservices can access it.
 * CICD helps to continuously deploy tested and running applications.
+* A microservice can put into a Container
+* Cloud native technology - Container technology, DevOps, Microservices, CICD 
+
 ## Disadvantages in VM model,
 * Guest OS patching needs to be done on regular basis. Whereas in container runtime, if host OS is taken care we need to not do anything specifically for the application to run.
 * For the application to come up, first OS needs to be started and it's heavier. In container runtime model, as Host OS is already up and running, application would come instantenously.
 
-##  A Container is just a process bound by Linux Primitives
-* A microservice can put into a Container
-* Cloud native technology - Container technology, DevOps, Microservices, CICD 
 
 # Kubernetes
 * It's a powerful orchestration tool on top of your docker or any container runtime engine.
@@ -79,7 +84,7 @@ cgroups commands :
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/kubernetes/images/kubernetes_overview.jpg" width="500" height="250">
 <br>
 
-## cloud foundry
+## Cloud foundry
 
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/kubernetes/images/cloud_foundry_vs_kubernetes.jpg" width="500" height="250">
 <br>
