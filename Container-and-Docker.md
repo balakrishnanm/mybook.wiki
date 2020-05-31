@@ -53,7 +53,7 @@ cgroups commands :
 <br>
 
 
-# Docker 
+# Docker Overview
 * Docker is a container build engine and runtime. This is used to build containers and it provides runtime for creating container.
 * Docker offers portability, so that you can build your software/container once and run on any supporting platforms.
 * It offers reproducability, the same package/image can be used on multiple machines and multiple resources also possible with same image.
@@ -76,7 +76,7 @@ cgroups commands :
 * For the application to come up, first OS needs to be started and it's heavier. In container runtime model, as Host OS is already up and running, application would come instantenously.
 
 
-# Kubernetes
+# Kubernetes Overview
 * It's a powerful orchestration tool on top of your docker or any container runtime engine.
 * Service discovery, network, more into logging, scaling, monitoring, storage,extensibility - done better with Kubernetes.
 * Kubernetes takes care of workload distribution.
