@@ -30,6 +30,34 @@ Docker images are also a reusable asset that can be deployed on any host.
 <br>
 
 ## Docker eco-system
+When `docker run` executed, the client talks to Docker daemon to pull the given image to docker host, Docker daemon checks if exists in local repository of Docker host otherwise it pulls the image from Docker registry to Docker host and creates the container with that image.
 
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_eco-system.jpg" width="600" height="450">
 <br>
+
+## Docker's client/server architecture
+
+Docker client instructs the Docker daemon what to do, Docker daemon performs the real operations.
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_client-server_architecture.jpg" width="600" height="450">
+<br>
+
+## Docker engine
+
+dockerd receives the requests passes it to containerd which is responsible for Container runtime to handle container life cycle based on OCI specs. runc is actually creating the container by forking once receives the instruction from containerd. once container is created, the responsibility is handed over to containerd-shim which takes over parent ownership of a running container.
+
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_engine.jpg" width="600" height="450">
+<br>
+
+Note : A container can be created with only one Docker image. A image can be used to create indefinite number of Docker containers.
+
+### Open Container Initiative
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/open_container_initiative.jpg" width="600" height="450">
+<br>
+
+## Lifecycle of a container
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/life_cycle_of_a_container.jpg" width="600" height="450">
+<br>
+
