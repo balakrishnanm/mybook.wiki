@@ -23,5 +23,13 @@ Docker uses all linux primitives and provides us the environment and file system
 
 Docker image is a file, comprised of multiple layers, that is used to execute code in a Docker container. An image is essentially built from the instructions for a complete and executable version of an application, which relies on the host OS kernel. When the Docker user runs an image, it can become one or multiple instances of that container.
 
+A Docker image includes the elements needed to run an application as a container -- such as code, config files, environment variables, libraries and run time. If the image is deployed to a Docker environment it can then be executed as a Docker container. The docker run command will create a container from a given image.
+
+Docker images are also a reusable asset that can be deployed on any host.
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_images.jpg" width="600" height="450">
+<br>
+
+## Docker eco-system
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_eco-system.jpg" width="600" height="450">
 <br>
