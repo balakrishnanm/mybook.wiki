@@ -114,11 +114,28 @@ $ docker image list
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_images.jpg" width="500" height="70">
 <br>
 
-### docker rm
+### docker container remove
 To remove the stopped/exited containers,
 ```
-$ docker rm <container_name>
+$ docker rm <container_name or container_id>
 ```
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_rm.jpg" width="500" height="70">
 <br>
 The container name is displayed in the `docker container list -a` command.
+
+Use `docker container prune` to remove all stopped containers,
+```
+$ docker container prune
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_rm_prune.jpg" width="500" height="200">
+<br>
+
+Note that this would just remove containers and nothing happens to the image.
+
+## docker image remove
+To remove the images which are downloaded,
+```
+$ docker image rm <image_name>
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_image_rm.jpg" width="500" height="150">
+<br>
