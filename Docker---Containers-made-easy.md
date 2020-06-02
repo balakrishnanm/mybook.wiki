@@ -56,8 +56,15 @@ Note : A container can be created with only one Docker image. A image can be use
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/open_container_initiative.jpg" width="600" height="450">
 <br>
 
+# Working with Containers
 ## Lifecycle of a container
 
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/life_cycle_of_a_container.jpg" width="600" height="450">
 <br>
 
+`docker create` - creates the writable layer over the specified image and prepares it for running the specified command
+`docker start` - command to activate the writable layer or to start the container
+`docker run` - combination of create & start which directly creates writable layer and start the container.
+`docker stop` - to deactivate the writable layer wherein the container remain exist but it's down. To activate again run docker start
+`docker rm` - to delete the container.
+`docker container list` - to view the list of containers available.
