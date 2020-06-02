@@ -68,3 +68,22 @@ Note : A container can be created with only one Docker image. A image can be use
 `docker stop` - to deactivate the writable layer wherein the container remain exist but it's down. To activate again run docker start
 `docker rm` - to delete the container.
 `docker container list` - to view the list of containers available.
+
+### docker run
+```
+$ docker run -it docker/whalesay cowsay boo
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_run.jpg" width="500" height="200">
+<br>
+
+
+This command will check for image `docker/whalesay` locally, if not it will be pulled from registry. Then container gets started and runs the command `cowsay` with argument `boo`.
+
+### list container
+```
+$ docker container list -a
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_container_list.jpg" width="500" height="50">
+<br>
+
+The above would list all container with status including the removed containers.
