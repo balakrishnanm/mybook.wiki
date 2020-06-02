@@ -139,3 +139,23 @@ $ docker image rm <image_name>
 ```
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_image_rm.jpg" width="500" height="150">
 <br>
+
+### docker run container in interactive mode
+To create and start container with interactive input on a pseudo tty, use option -i -t,
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_run_option_it.jpg" width="500" height="150">
+<br>
+
+### docker run container in detached mode
+To run command in detached mode so that command would run in the background and no interactive tty, useful for running services,
+```
+Note that -i -t option should be used in combination, using either of option individually doesnt work in intended way.
+$ docker run -d ubuntu /bin/httpd
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_run_option_d.jpg" width="500" height="150">
+<br>
+
+### docker run with specific version of image,
+Docker would allow you to download image with specific version,
+```
+$ docker run -it ubuntu:18.04 /bin/bash
+```
