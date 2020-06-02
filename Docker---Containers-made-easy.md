@@ -86,4 +86,39 @@ $ docker container list -a
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_container_list.jpg" width="500" height="50">
 <br>
 
-The above would list all container with status including the removed containers.
+The above would list all container with status including the stopped containers.
+
+### docker inspect
+```
+$ docker inspect docker/whalesay
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_inspect.jpg" width="500" height="200">
+<br>
+
+This would details like image id, create time, command, 
+
+### docker logs
+```
+$ docker container logs <container id>
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_logs.jpg" width="500" height="200">
+<br>
+
+The container id is available in the output of `docker container list` command.
+
+### docker image
+To list the images that are downloaded,
+```
+$ docker image list
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_images.jpg" width="500" height="70">
+<br>
+
+### docker rm
+To remove the stopped/exited containers,
+```
+$ docker rm <container_name>
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_rm.jpg" width="500" height="70">
+<br>
+The container name is displayed in the `docker container list -a` command.
