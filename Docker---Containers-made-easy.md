@@ -191,3 +191,9 @@ $ docker stats
 
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_container_info.jpg" width="500" height="400">
 <br>
+
+# Ports and Volumes
+## Docker networking
+When you run a application inside container, to get it used by external world you need to expose it, external world it could be internet public, within sap,
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_networking.jpg" width="500" height="400">
+<br>
