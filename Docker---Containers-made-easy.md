@@ -190,11 +190,12 @@ $ docker stats
 ```
 
 ### docker remove
-First way
+First way :
 ```
 $ docker stop <container_id>
 $ docker rm <container_id>
 ```
+Second way :
 ```
 $ docker rm -f <container_id>
 ```
