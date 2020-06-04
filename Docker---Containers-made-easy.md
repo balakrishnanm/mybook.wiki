@@ -181,11 +181,22 @@ $ docker exec -it <container_id> /bin/sh
 ```
 $ docker container logs <container_id>
 ```
-
+```
+```
 ### docker stats
 This is used to know the container resource usage,
 ```
 $ docker stats
+```
+
+### docker remove
+First way
+```
+$ docker stop <container_id>
+$ docker rm <container_id>
+```
+```
+$ docker rm -f <container_id>
 ```
 ## Information about containers
 
@@ -196,4 +207,18 @@ $ docker stats
 ## Docker networking
 When you run a application inside container, to get it used by external world you need to expose it, external world it could be internet public, within sap,
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_networking.jpg" width="500" height="400">
+<br>
+
+## Port forwarding
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/port_forwarding.jpg" width="500" height="400">
+<br>
+
+Basically containers would be running in private network, to access the service the containers needs to exposed to your desktop, so for that there are two method one is fixed port and second way is to ask docker to find free ports in your desktop and map that to container port,
+expose your container service to fixed port of local host using -p,
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_run_p_port_forwarding.jpg" width="500" height="70">
+<br>
+
+dynamic port forwarding,
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_run_P_dynamic_port_forwarding.jpg" width="500" height="90">
 <br>
