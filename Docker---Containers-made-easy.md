@@ -223,3 +223,54 @@ expose your container service to fixed port of local host using -p,
 dynamic port forwarding,
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_run_P_dynamic_port_forwarding.jpg" width="500" height="90">
 <br>
+
+## Volumes
+As container is ephemeral, the contents written to files will not be available in localhost from where you run your containers, once the container is killed/removed, volumes helps to keep the data available.
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/volumes.jpg" width="500" height="400">
+<br>
+
+### Bind mounts 
+Hides everything in destination directory, let say if C:\Downloads\ binds to /root/abc, then existing contents in /root/abc will be hidden and we could see the files only that are belongs to C:\Downloads\
+
+```
+$ docker run -it --mount type=bind,source=/home/vagrant,target=/mnt/home alphine:3.8
+```
+You should always use absolute path for bind type.
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_mount_bind-type.jpg" width="500" height="50">
+<br>
+### Named volumes
+This way both source and target contents are merged and visible inside containers in the mounted location.
+```
+$ echo $jenkins_home
+$ docker run -d -p 8081:8080 --name jenkins --mount source=jenkins_home,target=/var/jenkins_home jenkins/jenkins:lts-alphine
+```
+Here the path is from variable and docker identifies mount type based on path - absolute path is bind type, path from variable is named type.
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_mount_named-type.jpg" width="500" height="150">
+<br>
+
+# Docker Images
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/layers_of_images_and_containers.jpg" width="500" height="400">
+<br>
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_image_layers.jpg" width="500" height="400">
+<br>
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_image_history.jpg" width="500" height="150">
+<br>
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_advantages_of_layers.jpg" width="500" height="400">
+<br>
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_images_info.jpg" width="500" height="400">
+<br>
+In above, if images downloaded from docker hub, then it will be listed without any prefix with image name, but the last docker image(nginx) entry displayed with url(registry.ingres...) is the SAP custom registry installed on  kubernetes cluster. The images gets pushed with tag so the users would know what version of images and using it.
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_registries.jpg" width="500" height="400">
+<br>
+You need to login to the custom registry for any pull or push operation on images.
+
+There are two registries - Docker-Hub, SAP JFrog Artifactory,
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/registries_for_images.jpg" width="500" height="400">
+<br>
+
+Below is the way to create images with tags,
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_images_and_tags.jpg" width="500" height="400">
+<br>
+
