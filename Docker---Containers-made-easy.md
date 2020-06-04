@@ -164,3 +164,30 @@ $ docker run -it alpine:3.8
 ```
 <img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_image_specific_version.jpg" width="500" height="200">
 <br>
+Note that -i -t `$docker run -it nginx:mainline` option will not work with images such as `nginx:mainline` as it's a web service.
+
+### interactive terminal for existing running containers
+To docker exec you need to pass existing running container id and with `/bin/sh` so that it provides you tty,
+```
+$ docker exec -it <container_id> /bin/sh
+```
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_exec.jpg" width="500" height="70">
+<br>
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/commands/docker_exec_it.jpg" width="500" height="400">
+<br>
+
+### docker container logs
+```
+$ docker container logs <container_id>
+```
+
+### docker stats
+This is used to know the container resource usage,
+```
+$ docker stats
+```
+## Information about containers
+
+<img src="https://github.com/balakrishnanm/mybook/blob/master/docker_and_kubernetes/docker/images/docker_container_info.jpg" width="500" height="400">
+<br>
