@@ -26,3 +26,9 @@ GCP offerings,
 * IaaS - Infrastructure as a Service provides raw compute, storage and network organized in ways that are familiar from data centers.
 * PaaS - Platform as a Service bind application code you write to libraries that give access to the infrastructure your application needs. That way, you can just focus on your application logic. In IaaS model, you pay for what you allocate. In PaaS model, you pay for what you use.
 * SaaS - Software as a Service -> Google's popular application like Search, Gmail, Docs and Drive are Software as a Service applications in that they are consumed directly over the internet by end users.
+
+## The Google network
+Google's network carries as much as 40 percent of the world's internet traffic every day. When an internet user sends traffic to a Google resource, Google responds to the user's request from an edge network location that will provide the lowest latency. Google's Edge-catching network sites content close to end users to minimize latency.
+
+## GCP regions and zones
+Zone - A zone is a deployment are for Google Cloud Platform Resources. For example when you launch a virtual machine in GCP using Compute Engine, it runs in a zone you specify. Zones are grouped into regions, independent geographic areas, and you can choose what regions your GCP resources are in. All the zones within a have fast network connectivity among them.
