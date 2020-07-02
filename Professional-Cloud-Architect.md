@@ -32,3 +32,22 @@ Google's network carries as much as 40 percent of the world's internet traffic e
 
 ## GCP regions and zones
 Zone - A zone is a deployment are for Google Cloud Platform Resources. For example when you launch a virtual machine in GCP using Compute Engine, it runs in a zone you specify. Zones are grouped into regions, independent geographic areas, and you can choose what regions your GCP resources are in. All the zones within a have fast network connectivity among them.
+
+GCP has 15 regions in 2019. Visit cloud.google.com for current status.
+
+## Environmental responsibility
+The virtual world is build on physical infrastructure. Together all existing data centers use roughly 2 percent of the world's electricity, so Google works to make data centers run as efficiency as possible. Google's data centers were the first to achieve ISO 14001 certification, which is a standard that maps out a framework for improving resource efficiency and reducing waste. Google's data center in Hamina Finland, one of the most advanced and efficient data centers in the Google fleet. Its cooling system uses seawater from the bay of Finland to reduce energy use. Google has been a 100 percent carbon neutral since 2007, and will shortly reach a hundred percent renewable energy sources for it data centers. 
+
+## Google offers customer-friendly pricing
+
+Google was the first major Cloud provider to deliver per second billing for its infrastructure as a Service Compute offering, Google Computer Engine. 
+* Many of the best-known GCP services billed by the second, including Compute Enginer and Kubernetes Engine.
+* Compute Engine offers automatically applied sustained use discounts which are automatic discounts that you get for running a virtual machine instance for a significant portion of the billing month.
+
+## Open APIs
+Google gives customers the ability to run their applications elsewhere, if Google becomes no longer the best provider for their needs. 
+Examples of how Google helps its customers avoid feeling locked in,
+* GCP services are compatible with open source products. For example, Cloud Dataproc offers the open source big data environment Hadoop as a managed service.
+* Google publishes key elements of technology using open source licenses to create ecosystems that provide cusotmers with options other than Google.
+
+## Why choose Google Cloud Platform
