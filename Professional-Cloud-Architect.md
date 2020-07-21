@@ -51,3 +51,19 @@ Examples of how Google helps its customers avoid feeling locked in,
 * Google publishes key elements of technology using open source licenses to create ecosystems that provide cusotmers with options other than Google.
 
 ## Why choose Google Cloud Platform
+
+
+# Day 2
+
+## The Google Cloud Platform resource hierarchy
+### project
+### folders
+* Folders group projects under an organization.
+* Folders can contain projects, other folders or both.
+* Use folders to assign policies.
+### organization node
+* the organization node is the root node for Google Cloud resources.
+* Organization Policy Administrator: Broad control over all cloud resources.
+* Project Creator: Fine-grained control of project creation.
+
+## 
