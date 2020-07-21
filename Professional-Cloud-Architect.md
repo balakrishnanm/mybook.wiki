@@ -56,7 +56,12 @@ Examples of how Google helps its customers avoid feeling locked in,
 # Day 2
 
 ## The Google Cloud Platform resource hierarchy
-### project
+## security
+Google Cloud Platform manages the lower layers of the security stack, such as physical security, and gives customers tools for managing the higher layers.
+### projects
+* All Google Cloud Platform resources(virtual machines, cloud storage buckets, tables and big query) belong to a project.
+* Project are the basis for enabling and using GCP services like managing APIs, enabling billing and adding and removing collaborators and enabling other Google services.
+* 
 ### folders
 * Folders group projects under an organization.
 * Folders can contain projects, other folders or both.
@@ -65,5 +70,16 @@ Examples of how Google helps its customers avoid feeling locked in,
 * the organization node is the root node for Google Cloud resources.
 * Organization Policy Administrator: Broad control over all cloud resources.
 * Project Creator: Fine-grained control of project creation.
+### IAM resource hierarchy
+* A policy is set on a resource. Each policy contains a set of roles and role members.
+* Resources inherit policies from parent. Resource policies are a union of parent and resource.
+* A less restrictive parent policy overrides a more restrictive resource policy.
+* There's one important rule to keep in mind. The policies implemented at a higher level in this hierarchy can't take away access that's granted at a lower level.
 
-## 
+##  Identity and Access Management ( IAM )
+* IAM lets administrators authorize who can take action on specific resources. An IAM policy has a,
+1. "who" part - the part names the user or users. The "who" part of an IAM policy can be defined either by Google account, a Google group, a Service account, an entire G Suite, or a Cloud Identity domain.
+1. "can do what" part - it is defined by an IAM role. Most of the time, to do any meaningful operations, you need more than one permission. For example, to manage instances in a project, you need to create, delete, start, stop and change an instance. So the permissions are grouped together into a role that makes them easier to manage. There are three types of IAM roles
+  1. IAM primitive roles apply across all GCP services in a project - Owner(Invite members, Remove members, Delete projects), Editor(Deploy applications, Modify code, Configure services), Viewer(Read-only access), Billing administrator(Manage billing, Add and remove administrators). A project can have multiple owners, editors, viewers and billing administrators.
+  1. IAM predefined roles apply to a particular GCP service in a project.
+1. "on which resource" part.
