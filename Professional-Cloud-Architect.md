@@ -80,7 +80,12 @@ Google Cloud Platform manages the lower layers of the security stack, such as ph
 * IAM lets administrators authorize who can take action on specific resources. An IAM policy has a,
 1. "who" part - the part names the user or users. The "who" part of an IAM policy can be defined either by Google account, a Google group, a Service account, an entire G Suite, or a Cloud Identity domain.
 1. "can do what" part - it is defined by an IAM role. Most of the time, to do any meaningful operations, you need more than one permission. For example, to manage instances in a project, you need to create, delete, start, stop and change an instance. So the permissions are grouped together into a role that makes them easier to manage. There are three types of IAM roles
-    1. IAM primitive roles apply across all GCP services in a project - Owner(Invite members, Remove members, Delete projects), Editor(Deploy applications, Modify code, Configure services), Viewer(Read-only access), Billing administrator(Manage billing, Add and remove administrators). A project can have multiple owners, editors, viewers and billing administrators.
+    1. IAM primitive roles apply across all GCP services in a project - 
+       1. Owner(Invite members, Remove members, Delete projects), 
+       1. Editor(Deploy applications, Modify code, Configure services), 
+       1. Viewer(Read-only access), 
+       1. Billing administrator(Manage billing, Add and remove administrators). 
+       A project can have multiple owners, editors, viewers and billing administrators.
     1. IAM predefined roles apply to a particular GCP service in a project.
 1. "on which resource" part.
 
