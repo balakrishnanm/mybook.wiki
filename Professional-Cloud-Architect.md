@@ -87,12 +87,55 @@ Google Cloud Platform manages the lower layers of the security stack, such as ph
        1. Billing administrator(Manage billing, Add and remove administrators). 
        A project can have multiple owners, editors, viewers and billing administrators.
     1. IAM predefined roles apply to a particular GCP service in a project.
+    1. Custom role.
 1. "on which resource" part.
 
 ## IAM roles
-* Compute Engines InstanceAdmin Role lets whoever has that role perform a certain set of actions on virtual machines. The actions are,
+IAM predefined roles offer more fine-grained permissions on particular services,
+For example, Compute Engines InstanceAdmin Role lets whoever has that role perform a certain set of actions on virtual machines. The actions are,
 1. listing 
 1. reading and changing configurations,
 1. starting and stopping
 * For example, all the users of a certain Google Group have the role, and they have it on all the virtual machines in project_a.
 * For more finer-grained roles, there are custom roles.
+* Many companies have a "least privileged model" in which each person in your organization has the minimum amount of privilege needed to do his or her job.
+* So here we can also define "custom role" like "InstanceOperator" to list, reading, start and stop Compute Engine and virtual machines but not reconfigure them.
+### Custom role
+* A couple cautions about custom roles,
+1. First, you have to decide to use custom roles,
+1. You will need to manage their permissions.
+1. Some companies decide they'd rather stick with the predefined roles.
+1. Second, custom roles can only be used at the project or organization levels and they cant be used at folder levels.
+
+### service account
+* service account is a identity and it's also a resource.
+* service account enables you to give permissions to a Compute Engine virtual machine to access Google Cloud Platform. For instance, may be you have an application running in a virtual machine that needs to store data in Google Cloud Storage, but you don't want to let just anyone on the Internet have access to that data, only that virtual machine. So you would create a service account to authenticate your VM to cloud storage.
+* Service account are named with email address. But instead of passwords they use cryptographic keys to access resources.
+* Service accounts authenticate using keys. Google manages keys for Compute Engine and App Engine.
+* You can assign a predefined or custom IAM role to the service account. You can also assign InstanceAdmin role to service account. This would allow an application running in a VM with that service account to create, modify and delete other VMs. You can also change the permissions of the service account without having to recreate the VMs.
+* It can have IAM policies on its own attached to it. For instance, Alice can have an editor role in a service account and Bob can have the viewer role.
+* You can also change the permissions of the service accounts without having to recreate VMs,
+* Complex example : Say you have an application that's implemented across group of Compute Engine virtual machines. One component of your application needs to have an editor role on another project, but another component doesnt. So you would create two different service accounts, one for each subgroup of virtual machines. Only the first service account has privilege on the other project. That reduces the potential impact of a miscoded application or a compromised virtual machine.
+## Interacting with Google Cloud Platform
+There are four ways to interact with GCP,
+* Cloud Platform Console
+  1. Web-based administrator user interface
+  1. Manage and Create projects
+  1. It also let's you to enable and disable API's of GCP services.
+  1. Offers access to Cloud Shell. A temporary virtual machine with Google Cloud SDK preinstalled. That's a command line interface to GCP that's easily accessed from your browser. From Cloud shell, you can use the tools provided by the Google Cloud Software Development kit SDK, without having to first install them somewhere.
+* Cloud Shell and Cloud SDK
+  1. Google Cloud SDK is a setu of tools thatn you can use to manage your resources and your application on GCP.
+  1. Include command-line tools for Cloud Platform products and services. gcloud, gsutil(Cloud Storage), bq(BigQuery)
+  1. The easiest way to get to the SDK commands is to click the Cloud Shell button on a GCP console.
+  1. The SDK is also available as a docker image, which is a really easy and clean way to work with it. 
+* Cloud Console Mobile App
+  1. There is a mobile App for Android and iOS that lets you examine and manage the resources you are using in GCP. It lets you build dashboards so that you can get the information you need at a glance.
+* REST-based API
+  1. The services that make up GCP offer application programming interfaces so that the code you write can control them. These APIs are what's called RESTful.
+  1. Programmatic access to products and services
+  1. Enabled through the Google Cloud Platform Console
+  1. Your code can pass information to APIs using JSON.
+  1. The GCP console lets you turn on and off APIs. Many APIs are off by default and many are associated with quotas and limits.
+  1. The GCP console includes a tool called the APIs Explorer that helps you learn about the APIs interactively. API Explorer to show what APIs are availalbe in what versions. These APIs expect parameters and documentation on them is built in.
+  1. Google provides client libraries that take a lot of the drudgery out of the task of calling GCP from your code. There are two kinds of libraries. The "Cloud Client Libraries" are Google clouds latest and recommended libraries for its APIs.
+  1. On the other hand, sometimes a Cloud Client Library doesnt support the newest services and features. In that case, you can the "Google API Client Library" for your desired languages. These libraries are designed for generality and completeness. 
