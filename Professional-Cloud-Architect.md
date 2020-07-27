@@ -124,7 +124,7 @@ There are four ways to interact with GCP,
   1. It also let's you to enable and disable API's of GCP services.
   1. Offers access to Cloud Shell. A temporary virtual machine with Google Cloud SDK preinstalled. That's a command line interface to GCP that's easily accessed from your browser. From Cloud shell, you can use the tools provided by the Google Cloud Software Development kit SDK, without having to first install them somewhere.
 * Cloud Shell and Cloud SDK
-  1. Google Cloud SDK is a setu of tools thatn you can use to manage your resources and your application on GCP.
+  1. Google Cloud SDK is a setup of tools that you can use to manage your resources and your application on GCP.
   1. Include command-line tools for Cloud Platform products and services. gcloud, gsutil(Cloud Storage), bq(BigQuery)
   1. The easiest way to get to the SDK commands is to click the Cloud Shell button on a GCP console.
   1. The SDK is also available as a docker image, which is a really easy and clean way to work with it. 
@@ -136,6 +136,21 @@ There are four ways to interact with GCP,
   1. Enabled through the Google Cloud Platform Console
   1. Your code can pass information to APIs using JSON.
   1. The GCP console lets you turn on and off APIs. Many APIs are off by default and many are associated with quotas and limits.
-  1. The GCP console includes a tool called the APIs Explorer that helps you learn about the APIs interactively. API Explorer to show what APIs are availalbe in what versions. These APIs expect parameters and documentation on them is built in.
+  1. The GCP console includes a tool called the APIs Explorer that helps you learn about the APIs interactively. API Explorer to show what APIs are available in what versions. These APIs expect parameters and documentation on them is built in.
   1. Google provides client libraries that take a lot of the drudgery out of the task of calling GCP from your code. There are two kinds of libraries. The "Cloud Client Libraries" are Google clouds latest and recommended libraries for its APIs.
   1. On the other hand, sometimes a Cloud Client Library doesnt support the newest services and features. In that case, you can the "Google API Client Library" for your desired languages. These libraries are designed for generality and completeness. 
+
+## Cloud Marketplace ( formerly Cloud Launcher )
+* It's a tool for quickly deploying functional software packages on Google Cloud Platform. There's no need to manually configure the software, virtual machine instances, storage or network settings.
+* Most software packages in Cloud Launcher are at no additional charge beyond the normal usage fees for GCP resources. Some Cloud Launcher images charge users fees, particularly those published by third parties which commercially licensed software.
+* A note of caution, GCP updates the base images for these software packages to fix critical issues and vulnerabilities. But it doesn't update the software after it's been deployed. Fortunately you'll have access to the deployed systems. so you can maintain them.
+
+# Day 3
+## Demonstration : Getting Started with Cloud Launcher
+* created one google cloud account and before that created one gmail account as well.
+* first login, it gave 300$ credit points to use it for next 12 months.
+* Launched LAMP(charges as $5.x)
+* After successful deployment, connected to it, created test php file
+* Opened the same in browser to test it(with the ip of LAMP deployed VM), it worked!!
+
+## Getting started with Google Cloud and Qwiklabs
